@@ -194,9 +194,9 @@ em.accent {
 }
 
 /* Reveal: only hidden when JS is running, so no-JS visitors see everything */
-.js .reveal { opacity: 0; transform: translateY(28px); }
+.js .reveal:not(.is-revealed) { opacity: 0; } /* GSAP supplies the inline offset */
 @media (prefers-reduced-motion: reduce) {
-  .js .reveal { opacity: 1; transform: none; }
+  .js .reveal:not(.is-revealed) { opacity: 1; }
 }
 
 /* Placeholder photo frame (used until real images are added) */

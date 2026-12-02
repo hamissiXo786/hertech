@@ -27,6 +27,11 @@ export function initReveal() {
         duration: 0.9,
         ease: 'power3.out',
         scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+        // Inline transforms would beat CSS :hover rules, so hand control back to CSS.
+        onComplete: () => {
+          el.classList.add('is-revealed');
+          gsap.set(el, { clearProps: 'transform,translate,rotate,scale,opacity' });
+        },
       },
     );
   });

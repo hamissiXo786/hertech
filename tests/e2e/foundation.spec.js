@@ -51,3 +51,20 @@ test('content stays visible when main.js is blocked (JS enabled)', async ({ page
     )
     .toBe(true);
 });
+
+test.describe('reveal vs hover', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+  test('revealed cards still respond to CSS :hover transforms', async ({ page }) => {
+    await page.goto('/');
+    const card = page.locator('#services .services__card').first();
+    await card.scrollIntoViewIfNeeded();
+    await expect.poll(() => card.evaluate((el) => getComputedStyle(el).opacity), { timeout: 5000 }).toBe('1');
+    await page.waitForTimeout(1200); // let the reveal tween finish
+    await card.hover();
+    await expect
+      .poll(() => card.evaluate((el) => getComputedStyle(el).transform), { timeout: 3000 })
+      .not.toMatch(/^(none|matrix\(1, 0, 0, 1, 0, 0\))$/);
+    await page.mouse.move(0, 0);
+    await expect.poll(() => card.evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
+  });
+});
