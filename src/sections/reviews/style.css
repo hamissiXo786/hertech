@@ -1,0 +1,63 @@
+.reviews {
+  padding: var(--space-8) 0;
+  background:
+    radial-gradient(50% 50% at 85% 20%, rgba(59, 10, 107, 0.4), transparent 70%),
+    var(--ink);
+}
+.reviews .h2 { max-width: 20ch; margin-bottom: var(--space-6); }
+.reviews__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-6) var(--space-5) var(--space-5);
+}
+.review::before {
+  content: '\201C';
+  position: absolute;
+  top: 0.35rem;
+  right: 1.4rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 5rem;
+  line-height: 1;
+  color: rgba(139, 92, 246, 0.25);
+}
+.review__stars { display: inline-flex; gap: 2px; }
+.review__star { display: grid; color: rgba(255, 255, 255, 0.2); }
+.review__star svg { fill: currentColor; }
+.review__star.is-on { color: var(--accent); }
+.review__quote { flex: 1; margin: 0; font-size: var(--step-0); line-height: 1.55; color: rgba(255, 255, 255, 0.92); }
+.review__who { display: flex; align-items: center; gap: var(--space-3); padding-top: var(--space-4); border-top: 1px solid var(--line); }
+.review__who strong { display: block; font-size: 0.95rem; }
+.review__suburb { display: block; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.review__avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--purple-700), var(--purple-400));
+}
+@media (max-width: 639px) {
+  .reviews__grid {
+    display: flex;
+    gap: var(--space-4);
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 0 var(--gutter) var(--space-4);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .reviews__grid::-webkit-scrollbar { display: none; }
+  .review { flex: 0 0 82%; scroll-snap-align: center; }
+}
