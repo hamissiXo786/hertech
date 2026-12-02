@@ -4,11 +4,11 @@ import { icon } from '../../lib/icons.js';
 export default function render(site) {
   const cards = site.why
     .map(
-      (w) => `<li class="why__card card reveal">
+      (w) => `<li class="why__item reveal"><div class="why__card card">
         <span class="why__icon">${icon(w.icon, { size: 26 })}</span>
         <h3 class="why__card-title">${esc(w.title)}</h3>
         <p>${esc(w.body)}</p>
-      </li>`,
+      </div></li>`,
     )
     .join('');
   return `<section id="why" class="why">

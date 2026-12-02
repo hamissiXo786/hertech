@@ -14,13 +14,15 @@
 .brands__track {
   display: flex;
   width: max-content;
-  animation: brands-scroll 40s linear infinite;
+  animation: brands-scroll max(16s, calc(var(--n, 10) * 4s)) linear infinite;
 }
 .brands__marquee:hover .brands__track { animation-play-state: paused; }
 .brands__list {
   display: flex;
   flex-shrink: 0;
   align-items: center;
+  justify-content: space-around;
+  min-width: 100vw; /* each copy fills the screen so few brands never leave a gap */
   margin: 0;
   padding: 0;
   list-style: none;
@@ -56,6 +58,6 @@
 @media (prefers-reduced-motion: reduce) {
   .brands__track { animation: none; width: auto; flex-wrap: wrap; }
   .brands__list[aria-hidden="true"] { display: none; }
-  .brands__list { flex-wrap: wrap; row-gap: var(--space-3); padding-inline: var(--gutter); }
+  .brands__list { min-width: 0; flex-wrap: wrap; row-gap: var(--space-3); padding-inline: var(--gutter); }
   .brands__marquee { -webkit-mask-image: none; mask-image: none; }
 }

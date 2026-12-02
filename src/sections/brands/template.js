@@ -8,10 +8,10 @@ export default function render(site) {
   return `<section id="brands" class="brands">
   <div class="container">
     <p class="eyebrow reveal">Every make and model</p>
-    <h2 class="h2 brands__title reveal">Cracked, dead or soaked, we repair every major brand</h2>
+    <h2 class="h2 brands__title reveal">Cracked, dead or soaked, we repair every major <em class="accent">brand</em></h2>
   </div>
   <div class="brands__marquee reveal">
-    <div class="brands__track">${list(false)}${list(true)}</div>
+    <div class="brands__track" style="--n:${site.brands.length}">${list(false)}${list(true)}</div>
   </div>
 </section>`;
 }

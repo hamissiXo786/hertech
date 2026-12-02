@@ -44,8 +44,9 @@
   padding: 0;
   list-style: none;
 }
-.why__card { padding: var(--space-6) var(--space-5); transition: transform 0.4s var(--ease), border-color 0.4s; }
-.why__card:hover { transform: translateY(-4px); border-color: rgba(139, 92, 246, 0.5); }
+.why__item { display: flex; }
+.why__card { flex: 1; padding: var(--space-6) var(--space-5); transition: transform 0.4s var(--ease), border-color 0.4s; }
+.why__card:hover { transform: translateY(-4px); /* card is inside the .reveal li, so GSAP's inline transform can't override it */ border-color: rgba(139, 92, 246, 0.5); }
 .why__icon {
   display: grid;
   place-items: center;

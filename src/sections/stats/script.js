@@ -17,19 +17,22 @@ export function init() {
       return pre + (commas ? Number(s).toLocaleString('en-US', { minimumFractionDigits: decimals }) : s) + post;
     };
     const state = { v: 0 };
-    el.textContent = fmt(0);
     ScrollTrigger.create({
       trigger: el,
       start: 'top 90%',
       once: true,
-      onEnter: () =>
+      onEnter: () => {
+        // Only now does the number drop to zero, so a trigger that never fires leaves the final value.
+        el.textContent = fmt(0);
         gsap.to(state, {
           v: target,
           duration: 1.8,
           ease: 'power2.out',
           onUpdate: () => { el.textContent = fmt(state.v); },
           onComplete: () => { el.textContent = final; },
-        }),
+          onInterrupt: () => { el.textContent = final; },
+        });
+      },
     });
   });
 }
