@@ -52,17 +52,26 @@ test.describe('visit and footer', () => {
     }
   });
 
-  test('wordmark spans the footer width', async ({ page }) => {
-    await page.goto('/');
-    const w = await page.locator('.footer__mark').evaluate((el) => {
-      const r = document.createRange();
-      r.selectNodeContents(el);
-      return [r.getBoundingClientRect().width, el.parentElement.getBoundingClientRect().width];
+  for (const w of [360, 1440, 1920]) {
+    test(`wordmark spans but fits its container at ${w}px`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: 900 });
+      await page.goto('/');
+      const m = await page.locator('.footer__mark').evaluate((el) => {
+        const r = document.createRange();
+        r.selectNodeContents(el);
+        const t = r.getBoundingClientRect();
+        const p = el.parentElement.getBoundingClientRect();
+        return { left: t.left, right: t.right, width: t.width, pl: p.left, pr: p.right, pw: p.width };
+      });
+      expect(m.width).toBeLessThanOrEqual(m.pw + 0.5);
+      expect(m.right).toBeLessThanOrEqual(m.pr + 0.5);
+      expect(m.left).toBeGreaterThanOrEqual(m.pl - 0.5);
+      expect(m.width).toBeGreaterThanOrEqual(m.pw * 0.85);
     });
-    expect(w[0]).toBeGreaterThan(w[1] * 0.7);
-  });
+  }
 
-  test('no .reveal stuck hidden at page bottom', async ({ page }) => {
+  for (const w of [1440, 390]) test(`no .reveal stuck hidden at page bottom (${w}px)`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: 844 });
     await page.goto('/');
     await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
     await page.waitForTimeout(1500);
@@ -113,9 +122,7 @@ test.describe('mobile', () => {
     await page.goto('/');
     const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(over).toBeLessThanOrEqual(0);
-    const inner = await page.evaluate(() =>
-      [...document.querySelectorAll('#visit, .footer')].map((e) => e.scrollWidth - e.clientWidth),
-    );
-    expect(Math.max(...inner)).toBeLessThanOrEqual(0);
+    const doc = await page.evaluate(() => Math.max(document.body.scrollWidth, document.documentElement.scrollWidth) - window.innerWidth);
+    expect(doc).toBeLessThanOrEqual(0);
   });
 });

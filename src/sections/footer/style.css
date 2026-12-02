@@ -23,9 +23,10 @@
 .footer__nav a { display: inline-block; padding-block: 0.4rem; color: var(--white); text-decoration: none; }
 .footer__nav a:hover { color: var(--accent); }
 
+.footer__markbox { container-type: inline-size; margin-bottom: var(--space-6); }
 .footer__mark {
-  margin: 0 0 var(--space-6);
-  font-size: clamp(3rem, 21.5vw, 24rem);
+  margin: 0;
+  font-size: 25cqw; /* text is ~3.84em wide, so this fills ~96% of the content box */
   font-weight: 800;
   letter-spacing: -0.06em;
   line-height: 0.8;
