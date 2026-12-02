@@ -79,6 +79,9 @@ test.describe('booking ticket', () => {
   test('new booking clears and hides ticket', async ({ page }) => {
     await fill(page);
     await page.click('#book form button[type=submit]');
+    // Let the ticket entrance finish before resetting, so load can't skew the order.
+    await expect(page.locator('#book .ticket')).toBeVisible();
+    await page.locator('#book .ticket').evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
     await page.click('#book [data-action=new]');
     await expect(page.locator('#book .ticket')).toBeHidden();
     await expect(page.locator('#book-name')).toHaveValue('');
