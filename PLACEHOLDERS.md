@@ -2,7 +2,7 @@
 
 Run `npm run check:launch` before going live. It lists everything below that is still outstanding and exits 1 until it is all done.
 
-Every must-replace value lives in `src/config.js` on a line ending `// PLACEHOLDER`. When you replace a value, delete that comment.
+Every must-replace value lives in `src/config.js` on a line ending `// PLACEHOLDER`. When you replace a value, delete that comment. Removing the comment alone is not enough: the checker also tests the values themselves (`R___` prices, all-zero phone numbers, placeholder address text, `example.com`, credited stock images), so it keeps failing until the real value is in.
 
 ## Business details
 | Key | What to put |
@@ -17,7 +17,7 @@ Every must-replace value lives in `src/config.js` on a line ending `// PLACEHOLD
 `hours` (3 lines): replace the days and times with the real opening hours.
 
 ## Numbers and claims
-- `warrantyDays`: the real repair warranty in days. Also update the `90-day` stat below to match.
+- `warrantyDays`: the real repair warranty in days. Also update the `90-day` stat in the `stats` entry (next bullet) to match.
 - `stats` (4 entries): real figures for phones repaired, years on the bench, warranty, and average rating. Do not publish numbers you cannot back up.
 
 ## Prices
@@ -27,7 +27,7 @@ Every must-replace value lives in `src/config.js` on a line ending `// PLACEHOLD
 `reviews` (6 entries): replace with real customer reviews (name, suburb, rating, quote), with permission. Delete entries you do not have.
 
 ## Images (12 keys in `site.images`)
-Today these are credited stock photos. Replace each with her own photo: drop the raw JPG into `assets-src/` named after the key, run `npm run images`, then update `alt` and remove `credit` and the `// PLACEHOLDER` comment. Photograph at least 1600px wide, landscape (3:2), good natural light.
+Today these are credited stock photos. Replace each with her own photo: drop the raw JPG into `assets-src/` named after the key, run `npm run images`, then update `alt`, set `credit` to `null` (any non-null credit counts as a stock photo and fails the check) and remove the `// PLACEHOLDER` comment. The `og` image is cropped to 1200x630 automatically. Photograph at least 1600px wide, landscape (3:2), good natural light.
 
 | Key | What to photograph |
 |---|---|

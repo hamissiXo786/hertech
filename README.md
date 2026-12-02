@@ -25,14 +25,15 @@ The e2e run uses the Chromium already installed under `/opt/pw-browsers`. Run `n
 ## Images
 Put raw photos in `assets-src/` named after the image key in `site.images`, then:
 ```
-npm run images     # writes public/img/<key>-{640,1280}.{webp,jpg}
+npm run images     # writes public/img/<key>-640.webp, <key>-1280.webp and <key>-1280.jpg
+                   # (the og image is cropped to 1200x630)
 ```
 
 ## Before going live
 ```
 npm run check:launch
 ```
-Lists every `// PLACEHOLDER` in `src/config.js`, any image still a placeholder frame, and the noindex tag. It exits 1 until none remain. See `PLACEHOLDERS.md` for what to replace.
+Lists every `// PLACEHOLDER` marker in `src/config.js`, leftover placeholder values (`R___` prices, zero phone numbers, placeholder address, credited stock photos), any image still a placeholder frame, and the noindex tag. It exits 1 until none remain. See `PLACEHOLDERS.md` for what to replace.
 
 ## Deploy to Netlify
 `netlify.toml` already sets the build command (`npm run build`) and publish directory (`dist`).
