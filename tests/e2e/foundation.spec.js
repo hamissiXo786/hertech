@@ -37,3 +37,17 @@ test.describe('without JavaScript', () => {
     for (const o of opacities) expect(o).toBe('1');
   });
 });
+
+test('content stays visible when main.js is blocked (JS enabled)', async ({ page }) => {
+  await page.route('**/assets/*.js', (route) => route.abort());
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveClass(/js/);
+  const reveals = page.locator('.reveal');
+  expect(await reveals.count()).toBeGreaterThan(0);
+  await expect
+    .poll(
+      async () => (await reveals.evaluateAll((els) => els.map((el) => getComputedStyle(el).opacity))).every((o) => o === '1'),
+      { timeout: 6000 },
+    )
+    .toBe(true);
+});

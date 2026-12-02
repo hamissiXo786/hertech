@@ -51,8 +51,21 @@ const inits = [
 ];
 
 function start() {
-  inits.forEach((init) => init());
-  initReveal();
+  // One broken section must never leave .reveal content hidden.
+  inits.forEach((init) => {
+    try {
+      init();
+    } catch (err) {
+      console.error(err);
+    }
+  });
+  try {
+    initReveal();
+    document.documentElement.classList.add('reveal-ready');
+  } catch (err) {
+    console.error(err);
+    document.documentElement.classList.remove('js');
+  }
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

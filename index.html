@@ -1,7 +1,16 @@
 <!doctype html>
 <html lang="en-ZA">
   <head>
-    <script>document.documentElement.classList.add('js')</script>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        // If main.js fails or is blocked, drop .js so .reveal content shows.
+        setTimeout(function () {
+          if (!root.classList.contains('reveal-ready')) root.classList.remove('js');
+        }, 3000);
+      })();
+    </script>
     <!-- head -->
   </head>
   <body>
