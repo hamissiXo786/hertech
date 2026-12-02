@@ -1,14 +1,5 @@
 import { esc } from '../../lib/html.js';
-// Local copy of the few Lucide icons used here. lib/icons.js relies on
-// import.meta.glob, which is unavailable when build/assemble.js runs templates in Node.
-const PATHS = {
-  'arrow-right': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
-  'message-circle': '<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/>',
-  'shield-check': '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
-  'arrow-down': '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
-};
-const icon = (name, { size = 24 } = {}) =>
-  `<svg class="lucide lucide-${name}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${PATHS[name]}</svg>`;
+import { icon } from '../../lib/icons.js';
 
 // Labels: which layer each points at, which side it sits on, and what it says.
 const labels = [
@@ -61,7 +52,7 @@ const torch = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fil
 const cam = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.5"/></svg>`;
 
 export default function render(site) {
-  const wa = `https://wa.me/${esc(site.whatsapp)}?text=${encodeURIComponent('Hi HerTech, I would like to book a repair.')}`;
+  const wa = `https://wa.me/${esc(site.whatsapp)}?text=${encodeURIComponent(`Hi ${site.name}, I'd like to book a repair.`)}`;
 
   const labelHtml = labels
     .map(
