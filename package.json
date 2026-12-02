@@ -1,11 +1,7 @@
 {
   "name": "hertech",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "directories": {
-    "doc": "docs"
-  },
+  "description": "HerTech — a division of iDigital Domain: cellphone repair website",
   "scripts": {
     "test": "vitest run",
     "dev": "vite",
@@ -19,15 +15,9 @@
     "type": "git",
     "url": "git+https://github.com/hamissiXo786/hertech.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/hamissiXo786/hertech/issues"
-  },
-  "homepage": "https://github.com/hamissiXo786/hertech#readme",
+  "license": "UNLICENSED",
   "type": "module",
-  "private": "true",
+  "private": true,
   "dependencies": {
     "gsap": "^3.15.1",
     "lucide-static": "^1.86.0",

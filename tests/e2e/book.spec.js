@@ -126,3 +126,12 @@ test.describe('without JavaScript', () => {
     expect(navs.filter((u) => /[?&](name|phone)=/.test(u))).toEqual([]);
   });
 });
+
+test('booking form hidden and fallback shown when main.js is blocked (JS enabled)', async ({ page }) => {
+  await page.route('**/assets/*.js', (route) => route.abort());
+  await page.goto('/');
+  await expect(page.locator('html')).not.toHaveClass(/\bjs\b/, { timeout: 6000 });
+  for (const sel of ['#book form', '#book-name', '#book-phone', '#book-ticket']) await expect(page.locator(sel)).toBeHidden();
+  await expect(page.locator('#book .book__nojs [href^="tel:"]')).toBeVisible();
+  await expect(page.locator('#book .book__nojs [href^="https://wa.me/"]')).toBeVisible();
+});

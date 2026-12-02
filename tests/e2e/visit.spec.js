@@ -33,7 +33,7 @@ test.describe('visit and footer', () => {
     await expect(map).toHaveCount(1);
     expect(await map.getAttribute('src')).toContain(enc);
     await expect(map).toHaveAttribute('title', /\S/);
-    await expect(map).toHaveAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+    await expect(map).toHaveAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
   });
 
   test('footer wordmark, links and credits', async ({ page }) => {
@@ -41,7 +41,7 @@ test.describe('visit and footer', () => {
     const f = page.locator('.footer');
     await expect(f.locator('.footer__mark')).toContainText('HerTech.');
     await expect(f).toContainText('a division of iDigital Domain');
-    await expect(f).toContainText('© 2026 HerTech, a division of iDigital Domain');
+    await expect(f).toContainText(`© ${new Date().getFullYear()} HerTech, a division of iDigital Domain`);
     await expect(f.locator('nav a')).not.toHaveCount(0);
     const credited = Object.values(site.images).filter((i) => i.credit);
     const links = f.locator('a[target="_blank"][rel~="noopener"]');

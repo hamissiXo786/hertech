@@ -20,6 +20,14 @@
 }
 
 .hero__copy { position: relative; z-index: 2; }
+/* CSS-only entrance: no JS dependency, so it never delays LCP. */
+.hero__copy > * { animation: hero-in 0.5s ease-out both; }
+.hero__copy > :nth-child(2) { animation-delay: 0.05s; }
+.hero__copy > :nth-child(3) { animation-delay: 0.1s; }
+.hero__copy > :nth-child(4) { animation-delay: 0.15s; }
+.hero__copy > :nth-child(5) { animation-delay: 0.2s; }
+@keyframes hero-in { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .hero__copy > * { animation: none; } }
 .hero__title { margin-bottom: var(--space-5); }
 @media (min-width: 1200px) { .hero__title { white-space: nowrap; } }
 .hero__title .accent { padding-right: 0.04em; }

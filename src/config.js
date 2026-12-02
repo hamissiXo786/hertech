@@ -125,7 +125,7 @@ export const site = {
     'damage-trio': { alt: 'Three damaged phones lined up on a workbench', credit: { author: 'Eirik Solheim', url: 'https://unsplash.com/photos/mWTOR3Rx8l8' } }, // PLACEHOLDER
     'bench-dropoff': { alt: 'A phone handed across the counter at drop-off', credit: { author: 'PR MEDIA', url: 'https://unsplash.com/photos/iuU2aZdzp_M' } }, // PLACEHOLDER
     'bench-parts': { alt: 'Replacement phone parts laid out on a mat', credit: { author: 'Fotografia Lui Vlad', url: 'https://unsplash.com/photos/RjWRUHIjdUY' } }, // PLACEHOLDER
-    'bench-check': { alt: 'A repaired phone being tested at the bench', credit: { author: 'Arabian Infotech Qatar Qatar', url: 'https://unsplash.com/photos/M64oBzDDjsY' } }, // PLACEHOLDER
+    'bench-check': { alt: 'A repaired phone being tested at the bench', credit: { author: 'Arabian Infotech Qatar', url: 'https://unsplash.com/photos/M64oBzDDjsY' } }, // PLACEHOLDER
     accessories: { alt: 'Phone cases, chargers and earbuds on display', credit: { author: 'Kamil Switalski', url: 'https://unsplash.com/photos/5Gm4pwlyoYg' } }, // PLACEHOLDER
     technician: { alt: 'HerTech technician repairing a phone at her bench', credit: { author: 'ThisisEngineering', url: 'https://unsplash.com/photos/lAbYmLWrT9o' } }, // PLACEHOLDER
     og: { alt: 'HerTech cellphone repairs', credit: { author: 'Sayan Majhi', url: 'https://unsplash.com/photos/1NTICHW1vTY' } }, // PLACEHOLDER

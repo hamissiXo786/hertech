@@ -48,4 +48,4 @@ Today these are credited stock photos. Replace each with her own photo: drop the
 - `launch.noindex: true` in `src/config.js` adds `<meta name="robots" content="noindex, nofollow">`. Set it to `false` at launch so Google can index the site. The launch check fails while it is `true`.
 
 ## og:image absolute URL
-`src/head.js` emits `<meta property="og:image" content="/img/og-1280.jpg">`, which is a relative path. Social networks need an absolute URL. At launch, change it to the full address, e.g. `https://www.yourdomain.co.za/img/og-1280.jpg` (and add `og:url` / canonical for the final domain if wanted).
+`src/head.js` emits `<meta property="og:image" content="/img/og-1280.jpg">`, which is a relative path. Social networks need an absolute URL. At launch, change it to the full address (the launch check fails while it is relative), e.g. `https://www.yourdomain.co.za/img/og-1280.jpg` (and add `og:url` / canonical for the final domain if wanted).

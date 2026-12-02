@@ -28,7 +28,7 @@ export default function render(site) {
     </div>
     <div class="footer__markbox"><p class="footer__mark">${esc(site.name)}<span class="dot">.</span></p></div>
     <div class="footer__legal">
-      <p>© 2026 ${esc(site.name)}, ${esc(site.tagline)}</p>
+      <p>© ${new Date().getFullYear()} ${esc(site.name)}, ${esc(site.tagline)}</p>
       <p class="footer__credits">Photos: ${credits}</p>
     </div>
   </div>

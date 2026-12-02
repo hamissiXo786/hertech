@@ -12,7 +12,7 @@ export default function render(site) {
     .join('');
   return `<section id="results" class="section damage">
   <div class="container">
-    <p class="eyebrow reveal">Real repairs</p>
+    <p class="eyebrow reveal">Common damage</p>
     <h2 class="h2 damage__title reveal">Damage we see, <em class="accent">every day.</em></h2>
     <p class="lead damage__lead reveal">Cracked, soaked or dead, most phones are not as far gone as they look.</p>
     <div class="damage__grid">${figs}</div>

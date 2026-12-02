@@ -10,7 +10,7 @@ const MARKER = /\/\/\s*placeholder\b/i;
 //   configText   raw text of src/config.js
 //   site         the parsed `site` object
 //   imageExists  (filename) => boolean, for files in public/img
-export function findLaunchBlockers({ configText, site, imageExists }) {
+export function findLaunchBlockers({ configText, site, imageExists, headText = '' }) {
   const out = [];
   if (typeof configText !== 'string' || !configText.trim() || !site || typeof site !== 'object') {
     return ['config: src/config.js could not be read or parsed'];
@@ -55,6 +55,10 @@ export function findLaunchBlockers({ configText, site, imageExists }) {
   // 4. noindex
   if (site.launch?.noindex) out.push('noindex: site.launch.noindex is true (the robots noindex tag is still on)');
 
+  // 5. og:image must be an absolute https:// URL for link previews (read from src/head.js text)
+  const og = (String(headText).match(/property="og:image"\s+content="([^"]*)"/) || [])[1];
+  if (og !== undefined && !/^https:\/\//i.test(og)) out.push(`og:image is "${og}" in src/head.js; it must be an absolute https:// URL`);
+
   return out;
 }
 
@@ -65,7 +69,7 @@ async function main() {
   try {
     const configText = readFileSync(configPath, 'utf8');
     const { site } = await import(pathToFileURL(configPath).href);
-    blockers = findLaunchBlockers({ configText, site, imageExists: (f) => existsSync(resolve(root, 'public/img', f)) });
+    blockers = findLaunchBlockers({ configText, site, imageExists: (f) => existsSync(resolve(root, 'public/img', f)), headText: readFileSync(resolve(root, 'src/head.js'), 'utf8') });
   } catch (e) {
     blockers = [`config: src/config.js could not be read or parsed (${e.message})`];
   }

@@ -66,14 +66,14 @@ export default function render(site) {
   return `<section id="top" class="hero" aria-labelledby="hero-title">
   <div class="hero__inner container">
     <div class="hero__copy">
-      <p class="eyebrow reveal">Phone repair studio</p>
-      <h1 id="hero-title" class="h-display hero__title reveal">Fixed by <em class="accent">her.</em></h1>
-      <p class="hero__sub reveal">Android and iPhone repairs by ${esc(site.name)}, ${esc(site.tagline)}.</p>
-      <div class="hero__ctas reveal">
+      <p class="eyebrow">Phone repair studio</p>
+      <h1 id="hero-title" class="h-display hero__title">Fixed by <em class="accent">her.</em></h1>
+      <p class="hero__sub">Android and iPhone repairs by ${esc(site.name)}, ${esc(site.tagline)}.</p>
+      <div class="hero__ctas">
         <a class="btn btn--primary" href="#book">Book a repair ${icon('arrow-right', { size: 20 })}</a>
         <a class="btn btn--ghost" href="${wa}" target="_blank" rel="noopener">${icon('message-circle', { size: 20 })} WhatsApp us</a>
       </div>
-      <p class="hero__proof reveal"><span class="chip">${icon('shield-check', { size: 16 })} ${esc(site.warrantyDays)}-day repair warranty</span></p>
+      <p class="hero__proof"><span class="chip">${icon('shield-check', { size: 16 })} ${esc(site.warrantyDays)}-day repair warranty</span></p>
     </div>
 
     <div class="hero__stage">

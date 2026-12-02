@@ -50,7 +50,7 @@ export default function render(site) {
         </article>
       </div>
       <div class="visit__map reveal">
-        <iframe title="Map showing the HerTech workshop location" src="${embed}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <iframe title="Map showing the HerTech workshop location" src="${embed}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
     </div>
   </div>

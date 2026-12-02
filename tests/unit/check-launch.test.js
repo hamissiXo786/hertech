@@ -52,6 +52,11 @@ describe('findLaunchBlockers', () => {
   it('flags noindex true', () => {
     expect(run({ site: { launch: { noindex: true } } }).join()).toContain('noindex');
   });
+  it('flags a relative og:image and accepts an absolute https one', () => {
+    const rel = `'<meta property="og:image" content="/img/og-1280.jpg">'`;
+    expect(run({ args: { headText: rel } }).join()).toContain('og:image');
+    expect(run({ args: { headText: rel.replace('/img', 'https://www.hertech.co.za/img') } })).toEqual([]);
+  });
   it('errors when the config text is unreadable', () => {
     expect(run({ args: { configText: '' } }).join()).toContain('could not be read');
   });
