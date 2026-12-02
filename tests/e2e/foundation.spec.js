@@ -1,0 +1,39 @@
+import { test, expect } from '@playwright/test';
+
+const ids = ['top', 'stats', 'brands', 'process', 'services', 'results', 'why', 'reviews', 'accessories', 'care', 'book', 'visit'];
+
+const isLocal = (url) => /^https?:\/\/(localhost|127\.0\.0\.1)/.test(url);
+
+test('loads with zero local console errors and correct head', async ({ page }) => {
+  const errors = [];
+  page.on('console', (msg) => {
+    if (msg.type() === 'error' && isLocal(msg.location().url)) errors.push(msg.text());
+  });
+  page.on('pageerror', (err) => errors.push(err.message));
+  await page.goto('/');
+  await page.waitForLoadState('load');
+  await expect(page).toHaveTitle(/HerTech/);
+  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex, nofollow');
+  expect(errors).toEqual([]);
+});
+
+test('every section id exists exactly once', async ({ page }) => {
+  await page.goto('/');
+  for (const id of ids) {
+    await expect(page.locator(`#${id}`), id).toHaveCount(1);
+  }
+  await expect(page.locator('header.nav')).toHaveCount(1);
+  await expect(page.locator('footer.footer')).toHaveCount(1);
+  await expect(page.locator('.mobilebar')).toHaveCount(1);
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('every .reveal element is fully visible', async ({ page }) => {
+    await page.goto('/');
+    const reveals = page.locator('.reveal');
+    expect(await reveals.count()).toBeGreaterThan(0);
+    const opacities = await reveals.evaluateAll((els) => els.map((el) => getComputedStyle(el).opacity));
+    for (const o of opacities) expect(o).toBe('1');
+  });
+});
