@@ -1,0 +1,23 @@
+.mobilebar { display: none; }
+
+@media (max-width: 767.98px) {
+  :root { --mobilebar-h: 76px; }
+  .mobilebar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: var(--space-3);
+    box-sizing: border-box;
+    min-height: var(--mobilebar-h);
+    padding: var(--space-3) var(--gutter) calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+    background: rgba(11, 7, 16, 0.88);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line);
+  }
+  .mobilebar__btn { min-height: 48px; padding-inline: 1rem; }
+  body:has(.mobilebar) { padding-bottom: calc(var(--mobilebar-h) + env(safe-area-inset-bottom, 0px)); }
+  html:has(.mobilebar) { scroll-padding-bottom: calc(var(--mobilebar-h) + env(safe-area-inset-bottom, 0px) + 16px); }
+}

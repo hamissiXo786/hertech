@@ -1,3 +1,9 @@
+import { esc } from '../../lib/html.js';
+import { icon } from '../../lib/icons.js';
+
 export default function render(site) {
-  return `<div class="mobilebar" data-stub><div class="container"><p class="eyebrow reveal">mobilebar</p></div></div>`;
+  return `<div class="mobilebar">
+  <a class="btn btn--ghost mobilebar__btn" href="tel:${esc(site.phoneTel)}">${icon('phone', { size: 18 })}<span>Call</span></a>
+  <a class="btn btn--primary mobilebar__btn" href="#book">Book a repair</a>
+</div>`;
 }
