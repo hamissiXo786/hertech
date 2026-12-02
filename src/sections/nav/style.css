@@ -1,0 +1,141 @@
+.nav {
+  position: fixed;
+  top: 12px;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding-inline: var(--gutter);
+  pointer-events: none;
+}
+
+.nav__pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  max-width: 1180px;
+  min-height: 60px;
+  margin-inline: auto;
+  padding: 8px 8px 8px 24px;
+  background: rgba(21, 16, 32, 0.66);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 18px 50px -22px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  pointer-events: auto;
+}
+
+.nav__brand { font-size: 1.45rem; }
+
+.nav__menu { display: flex; align-items: center; }
+.nav__links { display: flex; align-items: center; gap: 2px; }
+.nav__link {
+  display: block;
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.78);
+  transition: color 0.2s, background-color 0.2s;
+}
+.nav__link:hover { color: var(--white); background: rgba(255, 255, 255, 0.07); }
+.nav__link[aria-current='true'] { color: var(--white); background: rgba(139, 92, 246, 0.28); }
+.nav__sheet-tel { display: none; }
+
+.nav__actions { display: flex; align-items: center; gap: var(--space-2); }
+.nav__tel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.85);
+  white-space: nowrap;
+}
+.nav__tel:hover { color: var(--white); }
+.nav__cta { min-height: 44px; padding: 0.7rem 1.25rem; font-size: 0.92rem; white-space: nowrap; }
+.nav__toggle { display: none; }
+
+/* Compact desktop: phone number collapses to the icon */
+@media (max-width: 1139px) {
+  .nav__tel span { display: none; }
+  .nav__tel { padding: 0.65rem; border: 1px solid rgba(255, 255, 255, 0.16); }
+}
+
+/* Mobile: toggle + sheet */
+@media (max-width: 899px) {
+  .nav__pill { padding-left: 20px; }
+  .nav__tel { display: none; }
+  .nav__toggle {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+  }
+  .nav__toggle-bars { display: grid; gap: 6px; width: 18px; }
+  .nav__toggle-bars i {
+    display: block;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--white);
+    transition: transform 0.3s var(--ease);
+  }
+  .nav.is-open .nav__toggle-bars i:first-child { transform: translateY(4px) rotate(45deg); }
+  .nav.is-open .nav__toggle-bars i:last-child { transform: translateY(-4px) rotate(-45deg); }
+
+  .nav__menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: rgba(21, 16, 32, 0.94);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius);
+    box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.85);
+    transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0.25s;
+  }
+  .js .nav:not(.is-open) .nav__menu {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+  }
+  .nav__links { flex-direction: column; align-items: stretch; gap: 0; }
+  .nav__link {
+    padding: 0.95rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 1.15rem;
+  }
+  .nav__sheet-tel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 52px;
+    border: 1px solid rgba(139, 92, 246, 0.45);
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    text-decoration: none;
+  }
+}
+@media (max-width: 380px) {
+  .nav__cta { padding-inline: 0.9rem; }
+  .nav__brand { font-size: 1.25rem; }
+}
