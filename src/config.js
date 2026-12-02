@@ -117,18 +117,18 @@ export const site = {
   ],
 
   images: {
-    'damage-screen': { alt: 'Phone with a spiderweb crack across the screen', credit: null }, // PLACEHOLDER
-    'damage-back': { alt: 'Phone with a smashed back glass panel', credit: null }, // PLACEHOLDER
-    'damage-shattered': { alt: 'Phone with a shattered, unresponsive display', credit: null }, // PLACEHOLDER
-    'damage-water': { alt: 'Phone with water droplets on the screen', credit: null }, // PLACEHOLDER
-    'damage-board': { alt: 'Opened phone showing the logic board', credit: null }, // PLACEHOLDER
-    'damage-trio': { alt: 'Three damaged phones lined up on a workbench', credit: null }, // PLACEHOLDER
-    'bench-dropoff': { alt: 'A phone handed across the counter at drop-off', credit: null }, // PLACEHOLDER
-    'bench-parts': { alt: 'Replacement phone parts laid out on a mat', credit: null }, // PLACEHOLDER
-    'bench-check': { alt: 'A repaired phone being tested at the bench', credit: null }, // PLACEHOLDER
-    accessories: { alt: 'Phone cases, chargers and earbuds on display', credit: null }, // PLACEHOLDER
-    technician: { alt: 'HerTech technician repairing a phone at her bench', credit: null }, // PLACEHOLDER
-    og: { alt: 'HerTech cellphone repairs', credit: null }, // PLACEHOLDER
+    'damage-screen': { alt: 'Phone with a spiderweb crack across the screen', credit: { author: 'Fotografia Lui Vlad', url: 'https://unsplash.com/photos/pKw0NaV8Ubk' } }, // PLACEHOLDER
+    'damage-back': { alt: 'Phone with a smashed back glass panel', credit: { author: 'Joseph Sharp', url: 'https://unsplash.com/photos/veX5rbTX-sg' } }, // PLACEHOLDER
+    'damage-shattered': { alt: 'Phone with a shattered, unresponsive display', credit: { author: 'Laura Rivera', url: 'https://unsplash.com/photos/3a7SyW0h8vQ' } }, // PLACEHOLDER
+    'damage-water': { alt: 'Phone with water droplets on the screen', credit: { author: 'Maximus Mazar', url: 'https://unsplash.com/photos/kU7Hp3fdyhs' } }, // PLACEHOLDER
+    'damage-board': { alt: 'Opened phone showing the logic board', credit: { author: 'Aweek Jiang', url: 'https://unsplash.com/photos/kpZuxqH0tvM' } }, // PLACEHOLDER
+    'damage-trio': { alt: 'Three damaged phones lined up on a workbench', credit: { author: 'Eirik Solheim', url: 'https://unsplash.com/photos/mWTOR3Rx8l8' } }, // PLACEHOLDER
+    'bench-dropoff': { alt: 'A phone handed across the counter at drop-off', credit: { author: 'PR MEDIA', url: 'https://unsplash.com/photos/iuU2aZdzp_M' } }, // PLACEHOLDER
+    'bench-parts': { alt: 'Replacement phone parts laid out on a mat', credit: { author: 'Fotografia Lui Vlad', url: 'https://unsplash.com/photos/RjWRUHIjdUY' } }, // PLACEHOLDER
+    'bench-check': { alt: 'A repaired phone being tested at the bench', credit: { author: 'Arabian Infotech Qatar Qatar', url: 'https://unsplash.com/photos/M64oBzDDjsY' } }, // PLACEHOLDER
+    accessories: { alt: 'Phone cases, chargers and earbuds on display', credit: { author: 'Kamil Switalski', url: 'https://unsplash.com/photos/5Gm4pwlyoYg' } }, // PLACEHOLDER
+    technician: { alt: 'HerTech technician repairing a phone at her bench', credit: { author: 'ThisisEngineering', url: 'https://unsplash.com/photos/lAbYmLWrT9o' } }, // PLACEHOLDER
+    og: { alt: 'HerTech cellphone repairs', credit: { author: 'Sayan Majhi', url: 'https://unsplash.com/photos/1NTICHW1vTY' } }, // PLACEHOLDER
   },
 
   launch: { noindex: true },
