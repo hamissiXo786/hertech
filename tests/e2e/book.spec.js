@@ -90,14 +90,18 @@ test.describe('booking ticket', () => {
     await fill(page);
     await page.click('#book form button[type=submit]');
     await page.emulateMedia({ media: 'print' });
-    const vis = await page.evaluate(() =>
-      [...document.querySelectorAll('main > section')].filter((s) => getComputedStyle(s).display !== 'none').map((s) => s.id));
-    expect(vis).toEqual(['book']);
     await expect(page.locator('#book .ticket')).toBeVisible();
-    await expect(page.locator('#book form')).toBeHidden();
-    await expect(page.locator('#book h2')).toBeHidden();
-    await expect(page.locator('.nav')).toBeHidden();
-    await expect(page.locator('.footer')).toBeHidden();
+    for (const sel of ['#top', '.nav', '.footer', '.mobilebar', '#book form', '#book h2', '#book .book__actions']) {
+      await expect(page.locator(sel).first()).toBeHidden();
+    }
+    const leaks = await page.evaluate(() => {
+      const t = document.querySelector('#book .ticket');
+      return [...document.body.querySelectorAll('*')]
+        .filter((el) => !t.contains(el) && !el.contains(t) && !['SCRIPT', 'STYLE', 'NOSCRIPT'].includes(el.tagName))
+        .filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; })
+        .map((el) => el.tagName + '.' + el.className);
+    });
+    expect(leaks).toEqual([]);
   });
 
   test('no horizontal overflow', async ({ page }) => {
@@ -105,5 +109,20 @@ test.describe('booking ticket', () => {
     await fill(page);
     await page.click('#book form button[type=submit]');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('no usable form, fallback links shown, nothing navigates', async ({ page }) => {
+    const navs = [];
+    page.on('framenavigated', (f) => navs.push(f.url()));
+    await page.goto('/');
+    await expect(page.locator('#book form')).toBeHidden();
+    await expect(page.locator('#book .book__nojs [href^="tel:"]')).toBeVisible();
+    await expect(page.locator('#book .book__nojs [href^="https://wa.me/"]')).toBeVisible();
+    await expect(page.locator('#book-name')).toBeHidden();
+    await page.locator('#book-name').press('Enter', { force: true }).catch(() => {});
+    expect(navs.filter((u) => /[?&](name|phone)=/.test(u))).toEqual([]);
   });
 });

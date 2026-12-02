@@ -4,6 +4,11 @@
     var(--ink);
 }
 .book [hidden] { display: none !important; }
+/* No JS: never expose a form that could submit personal data in a URL. */
+.book__nojs { display: none; padding: var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--ink-2); }
+.book__nojs-t { margin: 0 0 var(--space-4); font-size: var(--step-1); }
+html:not(.js) .book__nojs { display: block; }
+html:not(.js) .book__grid { display: none; }
 .book__head { margin-bottom: var(--space-7); }
 .book__title { max-width: 14ch; margin-bottom: var(--space-4); }
 
@@ -49,7 +54,8 @@
 }
 .book__cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
 @media (min-width: 560px) { .book__cols { grid-template-columns: 1fr 1fr; } }
-.field { display: grid; gap: 6px; min-width: 0; }
+.field { display: grid; gap: 6px; min-width: 0; scroll-margin-top: calc(var(--nav-h) + 24px); }
+.field__ctl { scroll-margin-top: calc(var(--nav-h) + 24px); }
 .field__label { font-size: var(--step--1); font-weight: 700; color: var(--white); }
 .field__opt { font-weight: 400; color: var(--muted); }
 .field__ctl {
@@ -68,7 +74,7 @@
 textarea.field__ctl { resize: vertical; min-height: 96px; }
 .field__ctl:hover { border-color: rgba(139, 92, 246, 0.6); }
 .field__ctl:focus-visible {
-  outline: none;
+  outline: 2px solid transparent;
   border-color: var(--purple-400);
   box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.55);
 }
@@ -171,9 +177,9 @@ textarea.field__ctl { resize: vertical; min-height: 96px; }
 
 /* Print: only the ticket */
 @media print {
-  main > section:not(#book),
+  main > :not(#book),
   .nav, .footer, .mobilebar, .skip-link,
-  #book .book__head, #book .book__form, #book .book__empty, #book .book__actions { display: none !important; }
+  #book .book__head, #book .book__nojs, #book .book__form, #book .book__empty, #book .book__actions { display: none !important; }
   html, body, #book { background: #fff !important; color: #000; }
   #book { padding: 0 !important; }
   #book .book__grid { display: block; }

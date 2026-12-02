@@ -93,6 +93,9 @@ export function init() {
   root.querySelector('[data-action="new"]').addEventListener('click', () => {
     form.reset();
     clearErrors();
+    ticketEl.querySelectorAll('[data-ticket]').forEach((n) => { n.textContent = ''; });
+    root.querySelector('#book-ticket-no').textContent = '';
+    root.querySelector('[data-action="whatsapp"]').setAttribute('href', '#');
     setMin();
     ticketEl.hidden = true;
     actions.hidden = true;

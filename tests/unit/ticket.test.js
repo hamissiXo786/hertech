@@ -1,3 +1,6 @@
+// Exercise the local-date path in a non-UTC zone (forks pool: env change applies to this process).
+process.env.TZ = 'Africa/Johannesburg';
+
 import { describe, it, expect } from 'vitest';
 import { validateBooking, makeTicketId, ticketSummary, whatsappUrl } from '../../src/sections/book/ticket.js';
 
@@ -53,5 +56,32 @@ describe('whatsappUrl', () => {
     const u = new URL(whatsappUrl('27000000000', text));
     expect(u.pathname).toBe('/27000000000');
     expect(u.searchParams.get('text')).toBe(text);
+  });
+});
+
+describe('edge cases', () => {
+  it('runs in Africa/Johannesburg', () => {
+    expect(new Date(2026, 11, 2).getTimezoneOffset()).toBe(-120);
+  });
+  it('local-time date edges', () => {
+    const early = new Date(2026, 11, 2, 0, 30);
+    expect(validateBooking({ ...ok, date: '2026-12-02' }, early)).toEqual({});
+    const late = new Date(2026, 11, 2, 23, 59);
+    expect(validateBooking({ ...ok, date: '2026-12-01' }, late)).toHaveProperty('date');
+    expect(validateBooking({ ...ok, date: '2026-12-02' }, late)).toEqual({});
+  });
+  it('ticket ids at extremes keep six digits', () => {
+    for (const [now, r] of [[0, 0], [0, 0.999999], [1000, 0], [Date.now(), 0], [Date.now(), 0.999999]]) {
+      expect(makeTicketId(now, () => r)).toMatch(/^HT-\d{6}$/);
+    }
+  });
+  it('phone boundaries', () => {
+    const v = (phone) => validateBooking({ ...ok, phone }, today);
+    expect(v('123456789')).toEqual({});
+    expect(v('1234567890123')).toEqual({});
+    expect(v('+27 (82) 123-4567')).toEqual({});
+    expect(v('12345678')).toHaveProperty('phone');
+    expect(v('12345678901234')).toHaveProperty('phone');
+    expect(v('0821234abc')).toHaveProperty('phone');
   });
 });

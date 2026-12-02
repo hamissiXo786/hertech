@@ -33,6 +33,14 @@ export default function render(site) {
       <ol class="book__steps">${stepItems}</ol>
     </header>
 
+    <div class="book__nojs">
+      <p class="book__nojs-t">Booking online needs JavaScript. To book without it, call or message us.</p>
+      <div class="book__actions">
+        <a class="btn btn--primary" href="https://wa.me/${esc(site.whatsapp)}?text=${encodeURIComponent(`Hi ${site.name}, I'd like to book a repair.`)}" rel="noopener noreferrer">${icon('message-circle', { size: 20 })} Book on WhatsApp</a>
+        <a class="btn btn--ghost" href="tel:${esc(site.phoneTel)}">${icon('phone', { size: 20 })} Call us</a>
+      </div>
+    </div>
+
     <div class="book__grid">
       <form class="book__form reveal" id="book-form" novalidate>
         <div class="book__cols">
@@ -45,7 +53,7 @@ export default function render(site) {
           ${field('date', 'Preferred date', `<input class="field__ctl" id="book-date" name="date" type="date" required ${desc('date')}>`)}
           ${field('time', 'Preferred time', `<select class="field__ctl" id="book-time" name="time" required ${desc('time')}>${times}</select>`)}
         </div>
-        ${field('notes', 'Notes', `<textarea class="field__ctl" id="book-notes" name="notes" rows="3" maxlength="600" ${desc('notes')}></textarea>`, { optional: true })}
+        ${field('notes', 'Notes', `<textarea class="field__ctl" id="book-notes" name="notes" rows="3" maxlength="500" ${desc('notes')}></textarea>`, { optional: true })}
         <button class="btn btn--primary book__submit" type="submit">${icon('ticket', { size: 20 })} Make my ticket</button>
         <p class="book__fine">Nothing is sent until you tap the WhatsApp button on your ticket.</p>
       </form>
