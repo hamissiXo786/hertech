@@ -16,8 +16,21 @@
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
     border-top: 1px solid var(--line);
+    transition: transform 0.35s ease, opacity 0.35s ease, visibility 0s linear 0s;
+  }
+  /* With JS: hidden until the first scroll (script adds .is-shown). */
+  .js .mobilebar:not(.is-shown) {
+    transform: translateY(110%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.35s ease, opacity 0.35s ease, visibility 0s linear 0.35s;
   }
   .mobilebar__btn { min-height: 48px; padding-inline: 1rem; }
   body:has(.mobilebar) { padding-bottom: calc(var(--mobilebar-h) + env(safe-area-inset-bottom, 0px)); }
   html:has(.mobilebar) { scroll-padding-bottom: calc(var(--mobilebar-h) + env(safe-area-inset-bottom, 0px) + 16px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobilebar, .js .mobilebar:not(.is-shown) { transition: none; }
 }

@@ -94,10 +94,32 @@ test.describe('visit and footer', () => {
 test.describe('mobile', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
+  test('mobile bar is hidden until the first scroll', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForTimeout(500);
+    const bar = page.locator('.mobilebar');
+    await expect(bar).toBeHidden();
+    await page.evaluate(() => window.scrollTo({ top: 200, behavior: 'instant' }));
+    await expect(bar).toBeVisible();
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await page.waitForTimeout(500);
+    await expect(bar).toBeVisible(); // stays once shown
+  });
+
+  test('mobile bar shows without JS', async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
+    const p = await ctx.newPage();
+    await p.goto('/');
+    await expect(p.locator('.mobilebar')).toBeVisible();
+    await ctx.close();
+  });
+
   test('mobile bar, body padding and no overflow', async ({ page }) => {
     await page.goto('/');
+    await page.evaluate(() => window.scrollTo({ top: 200, behavior: 'instant' }));
     const bar = page.locator('.mobilebar');
     await expect(bar).toBeVisible();
+    await page.waitForTimeout(450);
     await expect(bar.locator(`a[href="tel:${site.phoneTel}"]`)).toBeVisible();
     await expect(bar.locator('a[href="#book"]')).toBeVisible();
     const h = (await bar.boundingBox()).height;
@@ -111,7 +133,8 @@ test.describe('mobile', () => {
     await page.goto('/');
     const btn = page.locator('#book-form [type="submit"]');
     await btn.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(300);
+    await expect(page.locator('.mobilebar')).toBeVisible();
+    await page.waitForTimeout(450);
     const b = await btn.boundingBox();
     const bar = await page.locator('.mobilebar').boundingBox();
     expect(b.y + b.height).toBeLessThanOrEqual(bar.y);
