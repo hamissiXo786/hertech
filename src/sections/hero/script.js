@@ -1,6 +1,6 @@
 import { gsap, ScrollTrigger } from '../../lib/motion.js';
 
-const SHOULDER = '236 358';
+const SHOULDER = '240 360';
 const NECK = '300 290';
 const EYES = '292 206';
 const TIP = '298 536';

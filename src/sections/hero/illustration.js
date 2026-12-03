@@ -11,26 +11,25 @@ const HAIR = '#140C1E';
 
 const lerp = (a, b, t) => a + (b - a) * t;
 
-// Cornrow rows: parallel curves from the hairline sweeping back to the nape.
+// Cornrow rows: distinct raised bands from the raised hairline, over the crown, to the nape.
 function braids() {
   const rows = [];
-  const n = 11;
+  const n = 9;
+  const L = (p, q, t) => `${lerp(p, q, t).toFixed(1)}`;
   for (let i = 0; i < n; i += 1) {
     const t = i / (n - 1);
-    const sx = lerp(250, 322, t);
-    const sy = lerp(190, 92, t);
-    const ex = lerp(356, 404, t);
-    const ey = lerp(262, 196, t);
-    const cx = lerp(268, 372, t) + 6;
-    const cy = lerp(118, 70, t) - 6;
-    rows.push(`M${sx.toFixed(1)} ${sy.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`);
+    rows.push(
+      `M${L(250, 342, t)} ${L(178, 164, t)}C${L(238, 366, t)} ${L(70, 176, t)} ${L(402, 372, t)} ${L(50, 220, t)} ${L(400, 356, t)} ${L(200, 252, t)}`,
+    );
   }
-  const dark = rows.map((d) => `<path d="${d}" stroke="${HAIR}" stroke-width="6.4"/>`).join('');
+  const dark = rows.map((d) => `<path d="${d}" stroke="${HAIR}" stroke-width="8.2"/>`).join('');
+  // braid texture: alternating light segments, plus a soft highlight on the upper edge of each row
+  const weave = rows.map((d) => `<path d="${d}" stroke="#54406F" stroke-width="5.4" stroke-dasharray="1.6 3.4"/>`).join('');
   const lite = rows
-    .map((d, i) => `<path d="${d}" transform="translate(-1.4 -1.6)" stroke="#6D5890" stroke-opacity="${0.5 - (i % 3) * 0.1}" stroke-width="1.3"/>`)
+    .map((d) => `<path d="${d}" transform="translate(-0.6 -2.6)" stroke="#9C86C4" stroke-opacity=".6" stroke-width="1.2"/>`)
     .join('');
-  const gaps = rows.map((d) => `<path d="${d}" transform="translate(4.2 2.4)" stroke="#2B2040" stroke-width="1.2"/>`).join('');
-  return { dark, lite, gaps };
+  const gaps = rows.map((d) => `<path d="${d}" transform="translate(1.6 5.2)" stroke="#8C6A5C" stroke-opacity=".75" stroke-width="1.1"/>`).join('');
+  return { dark, weave, lite, gaps };
 }
 
 const heart = (fill, s = 1) =>
@@ -96,7 +95,7 @@ export function renderIllustration(site) {
     <linearGradient id="htRose" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6C3B1"/><stop offset="1" stop-color="#C77D6C"/></linearGradient>
     <linearGradient id="htHandle" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A06BFF"/><stop offset="1" stop-color="#6D28D9"/></linearGradient>
     <radialGradient id="htScreenGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FF6FC0" stop-opacity=".55"/><stop offset="1" stop-color="#FF6FC0" stop-opacity="0"/></radialGradient>
-    <clipPath id="htHairClip"><path d="M246 198C234 128 272 90 322 90C382 90 414 142 404 204C402 236 392 258 372 272C366 276 358 270 354 258C358 226 350 192 322 160C292 150 264 162 254 182C250 190 248 194 246 198Z"/></clipPath>
+    <clipPath id="htHairClip"><path d="M248 184C236 124 274 86 322 86C378 86 410 136 402 202C399 236 388 258 372 274C364 278 358 270 354 258C358 232 356 200 342 164C326 150 298 138 272 146C258 152 250 168 248 184Z"/></clipPath>
     <clipPath id="htMatClip"><path d="M122 446L470 442L510 574L82 580Z"/></clipPath>
   </defs>
 
@@ -111,11 +110,15 @@ export function renderIllustration(site) {
     </g>
 
     <g id="ht-girl">
-      <!-- braid tail hanging behind the neck -->
-      <g id="ht-tail">
-        <path d="M368 262C396 282 402 318 392 352" fill="none" stroke="${HAIR}" stroke-width="26" stroke-linecap="round"/>
-        <path d="M368 262C396 282 402 318 392 352" fill="none" stroke="#4C3A6E" stroke-opacity=".6" stroke-width="2" stroke-linecap="round" transform="translate(-5 -1)"/>
-        <path d="M368 262C396 282 402 318 392 352" fill="none" stroke="#2B2040" stroke-width="1.2" stroke-dasharray="5 6" stroke-linecap="round" transform="translate(4 0)"/>
+      <!-- braid ponytail hanging behind the neck -->
+      <g id="ht-tail" fill="none" stroke-linecap="round">
+        <path d="M372 268C402 286 408 322 396 356" stroke="${HAIR}" stroke-width="10" transform="translate(-9 -2)"/>
+        <path d="M372 268C402 286 408 322 396 356" stroke="${HAIR}" stroke-width="10"/>
+        <path d="M372 268C402 286 408 322 396 356" stroke="${HAIR}" stroke-width="10" transform="translate(9 2)"/>
+        <path d="M372 268C402 286 408 322 396 356" stroke="#5A4678" stroke-width="6" stroke-dasharray="1.6 3.6" transform="translate(-9 -2)"/>
+        <path d="M372 268C402 286 408 322 396 356" stroke="#5A4678" stroke-width="6" stroke-dasharray="1.6 3.6"/>
+        <path d="M372 268C402 286 408 322 396 356" stroke="#5A4678" stroke-width="6" stroke-dasharray="1.6 3.6" transform="translate(9 2)"/>
+        <ellipse cx="376" cy="272" rx="7" ry="11" fill="#8B5CF6" stroke="none" transform="rotate(-30 376 272)"/>
       </g>
 
       <!-- torso: black crew-neck sweatshirt -->
@@ -140,51 +143,47 @@ export function renderIllustration(site) {
       </g>
 
       <!-- head -->
-      <g id="ht-head"><g transform="translate(-6 24) rotate(-9 300 282)">
+      <g id="ht-head"><g transform="translate(-6 14) rotate(-10 300 282)">
         <!-- ear -->
         <ellipse cx="350" cy="216" rx="10" ry="16" fill="${SKIN_SH}"/>
-        <path d="M349 207C354 210 354 222 348 226" fill="none" stroke="#3E2216" stroke-width="2" stroke-linecap="round"/>
+        <path d="M349 208C354 211 354 222 348 226" fill="none" stroke="#3E2216" stroke-width="2" stroke-linecap="round"/>
         <!-- face -->
-        <path d="M252 150C250 176 244 196 246 212C238 220 236 232 246 238C246 246 250 252 256 258C264 276 288 288 314 280C340 270 354 246 356 214L358 150Z" fill="url(#htSkin)"/>
-        <!-- jaw/cheek shading -->
-        <path d="M304 284C334 276 354 254 356 214C350 244 330 266 300 270Z" fill="${SKIN_SH}" opacity=".35"/>
-        <ellipse cx="274" cy="190" rx="22" ry="12" fill="${SKIN_HI}" opacity=".5" transform="rotate(-18 274 190)"/>
-        <ellipse cx="282" cy="236" rx="15" ry="10" fill="${SKIN_HI}" opacity=".45"/>
-        <ellipse cx="296" cy="240" rx="13" ry="8" fill="#FF3DA5" opacity=".14"/>
+        <path d="M258 124C252 160 244 196 246 212C240 220 239 230 247 236C247 245 251 252 257 258C265 274 288 286 313 280C339 272 354 248 357 214L358 110Z" fill="url(#htSkin)"/>
+        <path d="M306 282C336 272 354 252 357 214C352 244 332 264 302 268Z" fill="${SKIN_SH}" opacity=".3"/>
+        <ellipse cx="278" cy="158" rx="22" ry="11" fill="${SKIN_HI}" opacity=".22" transform="rotate(-12 278 158)"/>
+        <ellipse cx="284" cy="236" rx="15" ry="9" fill="${SKIN_HI}" opacity=".12"/>
+        <ellipse cx="300" cy="241" rx="12" ry="7" fill="#FF6FA0" opacity=".05"/>
         <!-- brows -->
-        <path d="M254 191Q266 184 281 188" fill="none" stroke="#1C100B" stroke-width="3.2" stroke-linecap="round"/>
-        <path d="M298 186Q313 179 330 186" fill="none" stroke="#1C100B" stroke-width="3.4" stroke-linecap="round"/>
-        <!-- eyes looking down -->
-        <path d="M259 205Q269 198 280 205Q270 213 259 205Z" fill="#F3EAE4"/>
-        <path d="M300 203Q314 195 329 203Q314 212 300 203Z" fill="#F3EAE4"/>
-        <ellipse cx="270" cy="207.2" rx="3.6" ry="3.2" fill="#2A1409"/>
-        <ellipse cx="313" cy="205.6" rx="4.2" ry="3.6" fill="#2A1409"/>
-        <circle cx="269" cy="206.2" r="1" fill="#fff" opacity=".8"/><circle cx="312" cy="204.6" r="1.1" fill="#fff" opacity=".8"/>
+        <path d="M254 190Q266 183 281 187" fill="none" stroke="#1C100B" stroke-width="3" stroke-linecap="round"/>
+        <path d="M298 185Q313 178 330 185" fill="none" stroke="#1C100B" stroke-width="3.2" stroke-linecap="round"/>
+        <!-- eyes: heavy lids, gaze lowered to the work -->
+        <path d="M259 206Q269 202 281 207Q270 213 259 206Z" fill="#F0E4DE"/>
+        <path d="M300 204Q314 199 330 205Q315 212 300 204Z" fill="#F0E4DE"/>
+        <ellipse cx="270" cy="208.4" rx="3.6" ry="2.5" fill="#2A1409"/>
+        <ellipse cx="314" cy="206.6" rx="4.2" ry="2.8" fill="#2A1409"/>
         <g id="ht-eyelids" opacity="0">
-          <ellipse cx="269" cy="206" rx="13" ry="8" fill="${SKIN}"/>
-          <ellipse cx="314" cy="205" rx="16" ry="8" fill="${SKIN}"/>
+          <ellipse cx="270" cy="207" rx="13" ry="7" fill="${SKIN}"/>
+          <ellipse cx="315" cy="205.5" rx="16" ry="7.5" fill="${SKIN}"/>
         </g>
-        <path d="M258 205Q268 199 281 205M299 203Q313 195 329 203" fill="none" stroke="#1C100B" stroke-width="3" stroke-linecap="round"/>
-        <path d="M259 205l-3 3M263 208l-3 4M327 203l4 3M323 207l3 4M319 209l2 4" fill="none" stroke="#1C100B" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M258 205.5Q269 200 282 207M298 203.5Q314 196 332 205" fill="none" stroke="#1C100B" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M257 204Q269 196 283 204M299 201Q314 192 333 202" fill="none" stroke="${SKIN_SH}" stroke-opacity=".6" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M259 206l-3 3.5M263 208.4l-3 4.4M328 205l3.6 3.4M324 208l3 4.2M319 210l2 4.4" fill="none" stroke="#1C100B" stroke-width="1.7" stroke-linecap="round"/>
         <!-- nose -->
-        <path d="M264 214C262 220 258 225 253 230" fill="none" stroke="${SKIN_SH}" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
-        <path d="M246 228C250 236 258 238 264 234C262 230 256 232 252 230" fill="${SKIN_SH}" opacity=".75"/>
-        <path d="M252 232q4 3 8 1" fill="none" stroke="#2A150D" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="249" cy="226" r="3" fill="${SKIN_HI}" opacity=".6"/>
-        <!-- mouth -->
-        <path d="M256 256C262 251 270 252 276 255C282 252 290 253 294 257C288 266 270 268 256 256Z" fill="#6E2C3F"/>
-        <path d="M258 256C264 253 270 254 276 256C282 254 288 254 292 257" fill="none" stroke="#3E1623" stroke-width="1.6" stroke-linecap="round"/>
-        <path d="M262 262C268 265 278 265 284 262" fill="none" stroke="#E58AA6" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
-        <!-- hair -->
-        <path d="M246 198C234 128 272 90 322 90C382 90 414 142 404 204C402 236 392 258 372 272C366 276 358 270 354 258C358 226 350 192 322 160C292 150 264 162 254 182C250 190 248 194 246 198Z" fill="#241833"/>
+        <path d="M266 210C264 218 260 224 256 228" fill="none" stroke="${SKIN_SH}" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
+        <path d="M250 233Q254 238 260 235" fill="none" stroke="#2A150D" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+        <!-- mouth: soft closed lips, gentle upturn -->
+        <path d="M256 257C261 253 268 253 273 255.5C279 252.5 286 253 292 257C285 265 266 266 256 257Z" fill="#9A4558"/>
+        <path d="M257 257.5Q273 263 292 257.5" fill="none" stroke="#5A2232" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M292 257.5q2.5 -1 3.5 -3.5M256.5 257.5q-2 -1 -2.5 -3" fill="none" stroke="${SKIN_SH}" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M264 262C270 264.5 280 264 285 261" fill="none" stroke="#F0A6B8" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+        <!-- hair: tight to the skull, raised hairline -->
+        <path d="M248 184C236 124 274 86 322 86C378 86 410 136 402 202C399 236 388 258 372 274C364 278 358 270 354 258C358 232 356 200 342 164C326 150 298 138 272 146C258 152 250 168 248 184Z" fill="#2B1D33"/>
         <g clip-path="url(#htHairClip)" fill="none" stroke-linecap="round">
           ${b.dark}
-          ${b.gaps}
+          ${b.weave}
           ${b.lite}
-          <path d="M252 168Q290 112 330 92" stroke="#8D78B3" stroke-opacity=".7" stroke-width="2.2"/>
-          <path d="M252 170Q290 118 330 96" stroke="#000" stroke-opacity=".35" stroke-width="1.6" transform="translate(3 3)"/>
+          ${b.gaps}
         </g>
-        <path d="M250 190C248 170 256 164 268 160" fill="none" stroke="#3B2C55" stroke-width="2" stroke-linecap="round" opacity=".8"/>
         <!-- gold stud -->
         <circle cx="347" cy="231" r="4.2" fill="#F5C45A"/>
         <circle cx="345.8" cy="229.8" r="1.4" fill="#FFF3C9"/>
@@ -242,11 +241,14 @@ export function renderIllustration(site) {
 
     <!-- left arm (viewer's right): steadies the phone, rose-gold watch -->
     <g id="ht-arm-left">
-      <path d="M428 360L482 452L418 494" fill="none" stroke="url(#htSleeve)" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M418 494L392 506" fill="none" stroke="url(#htSleeve)" stroke-width="34" stroke-linecap="round"/>
-      <path d="M440 372L486 446" fill="none" stroke="#5B4A78" stroke-opacity=".45" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M424 360L470 446L420 490" fill="none" stroke="url(#htSleeve)" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M420 490L396 504" fill="none" stroke="url(#htSleeve)" stroke-width="34" stroke-linecap="round"/>
+      <path d="M432 374L462 428" fill="none" stroke="#5B4A78" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M458 432Q450 440 448 452M452 462Q440 462 432 470" fill="none" stroke="#000" stroke-opacity=".4" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M462 438Q456 446 454 454" fill="none" stroke="#6B5A88" stroke-opacity=".4" stroke-width="1.6" stroke-linecap="round"/>
       <!-- cuff -->
-      <path d="M404 484L394 516" stroke="#3A2D4F" stroke-width="12" stroke-linecap="round"/>
+      <path d="M417 507L399 487" stroke="#3A2D4F" stroke-width="11" stroke-linecap="round"/>
+      <path d="M413 504L397 487M417 502L402 485" stroke="#6B5A88" stroke-opacity=".6" stroke-width="1.2"/>
       <!-- wrist + watch -->
       <path d="M388 500L372 510" fill="none" stroke="${SKIN}" stroke-width="30" stroke-linecap="round"/>
       <g transform="rotate(-26 382 504)">
@@ -263,10 +265,13 @@ export function renderIllustration(site) {
 
     <!-- right arm (viewer's left): precision screwdriver -->
     <g id="ht-arm-right">
-      <path d="M236 358L122 452L204 486" fill="none" stroke="url(#htSleeve)" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M204 486L226 494" fill="none" stroke="url(#htSleeve)" stroke-width="34" stroke-linecap="round"/>
-      <path d="M222 372L132 444" fill="none" stroke="#5B4A78" stroke-opacity=".45" stroke-width="2.4" stroke-linecap="round"/>
-      <path d="M222 482L228 504" stroke="#3A2D4F" stroke-width="12" stroke-linecap="round"/>
+      <path d="M240 360L180 448L220 490" fill="none" stroke="url(#htSleeve)" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M220 490L228 496" fill="none" stroke="url(#htSleeve)" stroke-width="34" stroke-linecap="round"/>
+      <path d="M232 374L194 430" fill="none" stroke="#5B4A78" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M190 436Q200 440 202 452M200 462Q212 462 220 470" fill="none" stroke="#000" stroke-opacity=".4" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M186 440Q194 444 197 452" fill="none" stroke="#6B5A88" stroke-opacity=".4" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M211 499L229 481" stroke="#3A2D4F" stroke-width="11" stroke-linecap="round"/>
+      <path d="M214 500L232 484M209 496L227 478" stroke="#6B5A88" stroke-opacity=".6" stroke-width="1.2"/>
       <g id="ht-driver">
         <path d="M222 474L252 500" stroke="url(#htHandle)" stroke-width="15" stroke-linecap="round"/>
         <path d="M226 472L250 493" stroke="#fff" stroke-opacity=".38" stroke-width="2.6" stroke-linecap="round"/>
