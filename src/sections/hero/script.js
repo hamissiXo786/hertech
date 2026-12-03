@@ -1,109 +1,133 @@
 import { gsap, ScrollTrigger } from '../../lib/motion.js';
 
-// Layer order front to back; index drives the explode spread.
-const ORDER = ['glass', 'display', 'frame', 'board', 'battery', 'camera', 'back'];
-
-const PROFILES = {
-  desktop: { z: 84, y: 26, rotX: 10, rotY: -42, scale: 0.68, pin: '+=120%' },
-  mobile: { z: 46, y: 18, rotX: 9, rotY: -40, scale: 0.8, pin: '+=80%' },
-};
+const SHOULDER = '236 358';
+const NECK = '300 290';
+const EYES = '292 206';
+const TIP = '298 536';
+const PILL = '150 383';
 
 export function init() {
   const hero = document.querySelector('#top');
-  const phone = hero?.querySelector('.phone');
-  if (!phone) return;
+  const svg = hero?.querySelector('svg[role=img]');
+  if (!svg) return;
+  const $ = (sel) => svg.querySelector(sel);
+  const scene = $('#ht-scene');
+  const head = $('#ht-head');
+  const arm = $('#ht-arm-right');
+  const driver = $('#ht-driver');
+  const lids = $('#ht-eyelids');
+  const screen = $('#ht-phone-screen');
+  const glow = $('#ht-screen-glow');
+  const pill = $('#ht-pill');
+  const sparks = gsap.utils.toArray(svg.querySelectorAll('.ht-spark'));
+  const decorWrap = gsap.utils.toArray(svg.querySelectorAll('.ht-dp'));
+  const decorDrift = gsap.utils.toArray(svg.querySelectorAll('.ht-dd'));
 
-  const body = phone.querySelector('.phone__body');
-  const wrap = phone.querySelector('.phone__labels');
-  const glow = phone.querySelector('.phone__glow');
-  const flex = phone.querySelector('.disp__flex');
-  const hint = hero.querySelector('.hero__hint');
-  const layers = Object.fromEntries(ORDER.map((p) => [p, phone.querySelector(`[data-part=${p}]`)]));
-  const labels = [...phone.querySelectorAll('.phone__label')];
-
-  // Point each label's leader line at the projected edge of its layer.
-  function placeLabels() {
-    const base = wrap.getBoundingClientRect();
-    const narrow = window.innerWidth < 768;
-    const gap = (narrow ? 20 : 54);
-    const pos = labels.map((label) => {
-      const key = label.dataset.for === 'port' ? 'frame' : label.dataset.for;
-      const r = layers[key].getBoundingClientRect();
-      const left = label.dataset.side === 'left';
-      const w = label.offsetWidth;
-      const h = label.offsetHeight;
-      const inset = r.width * (narrow ? 0.1 : 0.06);
-      let x = left ? r.left - base.left + inset - w : r.right - base.left - inset;
-      let y = r.top - base.top + r.height / 2 - h / 2;
-      if (label.dataset.for === 'port') y = r.bottom - base.top - h / 2 - r.height * 0.02;
-      x = Math.max(narrow ? 8 - base.left : -24, Math.min(x, base.width - w));
-      return { label, x, y, side: label.dataset.side };
-    });
-    // Keep stacked labels on the same side from colliding.
-    ['left', 'right'].forEach((side) => {
-      const col = pos.filter((q) => q.side === side).sort((a, b) => a.y - b.y);
-      col.forEach((q, i) => {
-        if (i && q.y < col[i - 1].y + gap) q.y = col[i - 1].y + gap;
-      });
-    });
-    pos.forEach(({ label, x, y }) => gsap.set(label, { x, y }));
-  }
-
-  function build(p) {
-    const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' } });
-    ORDER.forEach((part, i) => {
-      tl.to(layers[part], { z: (ORDER.length - 1 - i) * p.z - 3 * p.z, y: (i - 3) * p.y, duration: 1 }, 0);
-    });
-    tl.to(body, { rotateX: p.rotX, rotateY: p.rotY, scale: p.scale, duration: 1 }, 0)
-      .to(flex, { opacity: 0.9, duration: 0.3, ease: 'none' }, 0.08)
-      .to(glow, { opacity: 1, scale: 1.12, duration: 1 }, 0)
-      .to(labels, { opacity: 1, duration: 0.35, stagger: 0.06, ease: 'power1.out' }, 0.62);
-    if (hint) tl.to(hint, { opacity: 0, duration: 0.15, ease: 'none' }, 0);
-    // Hold the finished diagram for a beat before the pin releases.
-    tl.to({}, { duration: 0.35 });
-    tl.eventCallback('onUpdate', placeLabels);
-    return tl;
-  }
-
+  // Reduced motion keeps the static markup: screen on, pill and sparkles visible.
   const mm = gsap.matchMedia();
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const drifts = decorDrift.map((el, i) =>
+      gsap.to(el, {
+        y: i % 2 ? 6 : -6,
+        rotation: i % 2 ? -4 : 4,
+        transformOrigin: '50% 50%',
+        duration: Number(el.dataset.dur) || 5,
+        ease: 'sine.inOut',
+        repeat: -1,
+        yoyo: true,
+        paused: true,
+      }),
+    );
 
-  const scrubbed = (profile) => () => {
-    const p = PROFILES[profile];
-    const tl = build(p);
-    const st = ScrollTrigger.create({
-      trigger: hero,
-      start: 'top top',
-      end: p.pin,
-      pin: true,
-      scrub: 0.6,
-      animation: tl,
-      invalidateOnRefresh: true,
-      onRefresh: placeLabels,
+    // Start state of the loop: repair in progress.
+    gsap.set(lids, { opacity: 1, scaleY: 0, svgOrigin: EYES });
+    gsap.set([arm, head, driver], { rotation: 0 });
+    gsap.set(screen, { opacity: 0 });
+    gsap.set(glow, { opacity: 0 });
+    gsap.set(pill, { opacity: 0, scale: 0.4, svgOrigin: PILL });
+    gsap.set(sparks, { opacity: 0, scale: 0, svgOrigin: TIP });
+
+    const tl = gsap.timeline({ repeat: -1, paused: true, defaults: { ease: 'sine.inOut' } });
+    // Reset at the top of every cycle so the loop restarts cleanly.
+    tl.set(screen, { opacity: 0 }, 0)
+      .set(glow, { opacity: 0 }, 0)
+      .set(pill, { opacity: 0, scale: 0.4 }, 0);
+
+    // Work beats: small scrubs of the right arm, a twist of the driver, a nod, sparkles at the tip.
+    const beats = [
+      { t: 0.3, a: -6, d: 5 },
+      { t: 1.3, a: 5, d: -5 },
+      { t: 2.3, a: -7, d: 6 },
+      { t: 3.5, a: 6, d: -5 },
+      { t: 4.6, a: -5, d: 5 },
+    ];
+    beats.forEach(({ t, a, d }, i) => {
+      tl.to(arm, { rotation: a, svgOrigin: SHOULDER, duration: 0.5 }, t)
+        .to(driver, { rotation: d, svgOrigin: TIP, duration: 0.5 }, t)
+        .to(head, { rotation: i % 2 ? 1.6 : -1.8, svgOrigin: NECK, duration: 0.6 }, t)
+        .fromTo(
+          sparks,
+          { opacity: 0, scale: 0.2, svgOrigin: TIP },
+          { opacity: 1, scale: 1, svgOrigin: TIP, duration: 0.18, stagger: 0.07, ease: 'back.out(2)', immediateRender: false },
+          t + 0.38,
+        )
+        .to(sparks, { opacity: 0, scale: 0.4, svgOrigin: TIP, duration: 0.3, stagger: 0.05, ease: 'power1.in' }, t + 0.62);
     });
-    window.addEventListener('resize', placeLabels);
-    return () => {
-      window.removeEventListener('resize', placeLabels);
-      st.kill();
-      tl.kill();
+
+    // Blinks.
+    [2.7, 5.7].forEach((t) => {
+      tl.to(lids, { scaleY: 1, svgOrigin: EYES, duration: 0.08, ease: 'power1.in' }, t).to(
+        lids,
+        { scaleY: 0, svgOrigin: EYES, duration: 0.12, ease: 'power1.out' },
+        t + 0.1,
+      );
+    });
+
+    // Finish: arm settles, screen glows on, pill pops up, holds, fades.
+    tl.to(arm, { rotation: 0, svgOrigin: SHOULDER, duration: 0.7 }, 5.4)
+      .to(driver, { rotation: 0, svgOrigin: TIP, duration: 0.7 }, 5.4)
+      .to(head, { rotation: 0, svgOrigin: NECK, duration: 0.7 }, 5.4)
+      .to(screen, { opacity: 1, duration: 0.5, ease: 'power1.out' }, 6.0)
+      .to(glow, { opacity: 1, duration: 0.6, ease: 'power1.out' }, 6.0)
+      .to(pill, { opacity: 1, scale: 1, svgOrigin: PILL, duration: 0.7, ease: 'elastic.out(1, 0.5)' }, 6.25)
+      .to(pill, { opacity: 0, scale: 0.9, svgOrigin: PILL, duration: 0.35, ease: 'power1.in' }, 7.45)
+      .to([screen, glow], { opacity: 0, duration: 0.3, ease: 'power1.in' }, 7.7)
+      .to({}, { duration: 0.01 }, 7.99);
+
+    // Run only while the hero is on screen and the tab is visible.
+    let onScreen = true;
+    const sync = () => {
+      const run = onScreen && !document.hidden;
+      [tl, ...drifts].forEach((a) => (run ? a.play() : a.pause()));
     };
-  };
+    const vis = ScrollTrigger.create({
+      trigger: hero,
+      start: 'top bottom',
+      end: 'bottom top',
+      onToggle: (self) => {
+        onScreen = self.isActive;
+        sync();
+      },
+    });
+    document.addEventListener('visibilitychange', sync);
+    sync();
 
-  mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', scrubbed('desktop'));
-  mm.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', scrubbed('mobile'));
+    // Gentle parallax, no pin: the scene drifts up, the décor at different rates.
+    const par = gsap.timeline({
+      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6 },
+      defaults: { ease: 'none' },
+    });
+    par.to(scene, { y: -40 }, 0);
+    decorWrap.forEach((el) => par.to(el, { y: -26 * (Number(el.dataset.depth) || 1) }, 0));
 
-  // Reduced motion: a static, labelled exploded diagram. No pin, no scrub.
-  mm.add('(prefers-reduced-motion: reduce)', () => {
-    const p = window.innerWidth < 768 ? PROFILES.mobile : PROFILES.desktop;
-    const tl = build(p).progress(1).pause();
-    phone.classList.add('is-exploded');
-    const settle = () => placeLabels();
-    settle();
-    window.addEventListener('resize', settle);
-    if (document.fonts?.ready) document.fonts.ready.then(settle);
     return () => {
-      window.removeEventListener('resize', settle);
+      document.removeEventListener('visibilitychange', sync);
+      vis.kill();
+      par.scrollTrigger?.kill();
+      par.kill();
       tl.kill();
-      phone.classList.remove('is-exploded');
+      drifts.forEach((d) => d.kill());
+      gsap.set([scene, arm, head, driver, lids, screen, glow, pill, ...sparks, ...decorWrap, ...decorDrift], { clearProps: 'all' });
     };
   });
 }

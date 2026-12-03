@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-// Scroll the whole page in steps (the hero pin changes layout as we go),
+// Scroll the whole page in steps (layout can shift as we go),
 // calling `each` at every stop, then finish at the very bottom.
 async function sweep(page, each) {
   const step = await page.evaluate(() => Math.round(innerHeight * 0.6));

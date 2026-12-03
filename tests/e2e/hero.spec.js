@@ -39,35 +39,29 @@ test.describe('hero content', () => {
     await expect(hero.locator('.chip', { hasText: '90-day' }).first()).toBeAttached();
   });
 
-  test('phone has 7 layers and 6 labels', async ({ page }) => {
+  test('illustration is one labelled image with the animatable groups', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('.phone__layer')).toHaveCount(7);
-    await expect(page.locator('.phone__label')).toHaveCount(6);
+    const svg = page.locator('#top svg[role=img]');
+    await expect(svg).toHaveCount(1);
+    await expect(svg.locator('title')).toHaveText(/\S/);
+    for (const id of ['ht-head', 'ht-arm-right', 'ht-arm-left', 'ht-phone', 'ht-phone-screen', 'ht-pill', 'ht-sparkles', 'ht-decor', 'ht-eyelids']) {
+      await expect(svg.locator(`#${id}`), id).toHaveCount(1);
+    }
+    await expect(page.locator('.phone, .phone__layer, .phone__label')).toHaveCount(0);
   });
 
-  test('back layer moves as the page scrolls', async ({ page }) => {
+  test('the arm works under normal motion and nothing is pinned', async ({ page }) => {
     await page.goto('/');
     await page.waitForLoadState('load');
-    const back = page.locator('[data-part=back]');
-    const before = await back.evaluate((el) => getComputedStyle(el).transform);
-    await page.evaluate(() => window.scrollTo(0, window.innerHeight * 0.8));
-    await page.waitForTimeout(600);
-    const after = await back.evaluate((el) => getComputedStyle(el).transform);
-    expect(after).not.toBe(before);
-  });
-
-  test('exposes the exact part and label contract', async ({ page }) => {
-    await page.goto('/');
-    const parts = await page.locator('.phone__layer').evaluateAll((els) => els.map((e) => e.dataset.part).sort());
-    expect(parts).toEqual(['back', 'battery', 'board', 'camera', 'display', 'frame', 'glass']);
-    const fors = await page.locator('.phone__label').evaluateAll((els) => els.map((e) => e.dataset.for).sort());
-    expect(fors).toEqual(['back', 'battery', 'board', 'camera', 'glass', 'port']);
-  });
-
-  test('hero is pinned in a .pin-spacer under normal motion', async ({ page }) => {
-    await page.goto('/');
-    await page.waitForLoadState('load');
-    await expect(page.locator('.pin-spacer > #top')).toHaveCount(1);
+    await page.waitForTimeout(1500);
+    const arm = page.locator('#ht-arm-right');
+    const seen = new Set();
+    for (let i = 0; i < 6; i++) {
+      seen.add(await arm.evaluate((el) => getComputedStyle(el).transform + '|' + (el.getAttribute('transform') || '')));
+      await page.waitForTimeout(250);
+    }
+    expect(seen.size).toBeGreaterThan(1);
+    await expect(page.locator('.pin-spacer')).toHaveCount(0);
   });
 
   test('nav marks only the in-view section link with aria-current', async ({ page }) => {
@@ -84,15 +78,6 @@ test.describe('hero content', () => {
     await expect(page.locator('.nav__link[aria-current="true"]')).toHaveCount(1);
   });
 
-  test('no horizontal overflow mid-pin', async ({ page }) => {
-    await page.goto('/');
-    await page.waitForLoadState('load');
-    await page.evaluate(() => window.scrollTo(0, window.innerHeight * 0.9));
-    await page.waitForTimeout(1200);
-    const { sw, iw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }));
-    expect(sw).toBeLessThanOrEqual(iw);
-  });
-
   test('warranty chip stays visible on a short 360x640 phone without overflow', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 640 });
     await page.goto('/');
@@ -102,24 +87,36 @@ test.describe('hero content', () => {
     expect(sw).toBeLessThanOrEqual(iw);
   });
 
-  test('no horizontal scroll at 360px', async ({ page }) => {
-    await page.setViewportSize({ width: 360, height: 740 });
-    await page.goto('/');
-    await page.waitForLoadState('load');
-    const { sw, iw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }));
-    expect(sw).toBeLessThanOrEqual(iw);
-  });
+  for (const width of [360, 1440]) {
+    test(`no horizontal overflow and no console errors at ${width}px`, async ({ page }) => {
+      const errors = [];
+      page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+      page.on('pageerror', (e) => errors.push(String(e)));
+      await page.setViewportSize({ width, height: width === 360 ? 740 : 900 });
+      await page.goto('/');
+      await page.waitForLoadState('load');
+      await page.evaluate(() => window.scrollTo(0, window.innerHeight * 0.6));
+      await page.waitForTimeout(500);
+      const { sw, iw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }));
+      expect(sw).toBeLessThanOrEqual(iw);
+      expect(errors).toEqual([]);
+    });
+  }
 });
 
 test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' });
-  test('shows a static labelled exploded diagram with no pin', async ({ page }) => {
+  test('shows a static finished frame: pill visible, arm still, no pin', async ({ page }) => {
     await page.goto('/');
     await page.waitForLoadState('load');
-    await expect(page.locator('.phone')).toHaveClass(/is-exploded/);
-    const labels = page.locator('.phone__label');
-    await expect(labels).toHaveCount(6);
-    for (let i = 0; i < 6; i++) await expect(labels.nth(i)).toBeVisible();
+    await expect(page.locator('#ht-pill')).toBeVisible();
+    const opacity = await page.locator('#ht-pill').evaluate((el) => getComputedStyle(el).opacity);
+    expect(opacity).toBe('1');
+    const arm = page.locator('#ht-arm-right');
+    const read = () => arm.evaluate((el) => getComputedStyle(el).transform + '|' + (el.getAttribute('transform') || ''));
+    const before = await read();
+    await page.waitForTimeout(1500);
+    expect(await read()).toBe(before);
     await expect(page.locator('.pin-spacer')).toHaveCount(0);
   });
 });
