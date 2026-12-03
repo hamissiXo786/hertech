@@ -47,10 +47,11 @@
   opacity: 0.8;
 }
 .brands__item:nth-child(even) {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 500;
-  color: #cdb6ff;
+  font-family: var(--font-script);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 1.3rem + 2.6vw, 3.5rem);
+  letter-spacing: 0;
+  color: var(--lilac);
 }
 @keyframes brands-scroll {
   to { transform: translateX(-50%); }

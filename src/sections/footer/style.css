@@ -3,7 +3,8 @@
   overflow: clip;
   padding-block: var(--space-8) var(--space-5);
   background:
-    radial-gradient(60% 50% at 50% 100%, rgba(59, 10, 107, 0.5), transparent 70%),
+    radial-gradient(60% 50% at 50% 100%, rgba(124, 58, 237, 0.4), transparent 70%),
+    radial-gradient(40% 40% at 85% 100%, rgba(255, 61, 165, 0.14), transparent 70%),
     var(--ink);
   border-top: 1px solid var(--line);
   color: var(--white);
@@ -15,7 +16,7 @@
 }
 @media (min-width: 768px) { .footer__top { grid-template-columns: 1fr auto; align-items: start; } }
 .footer__col { display: grid; gap: var(--space-3); justify-items: start; }
-.footer__tag { margin: 0; font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: 0.1em; text-transform: uppercase; color: var(--purple-400); }
+.footer__tag { margin: 0; font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: 0.1em; text-transform: uppercase; color: var(--lilac); }
 .footer__addr { font-style: normal; line-height: 1.6; color: var(--muted); }
 .footer__tel { font-size: var(--step-1); font-weight: 800; color: var(--white); text-decoration: none; }
 .footer__nav ul { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: 0; padding: 0; list-style: none; }
@@ -49,3 +50,28 @@
 .footer__credits { line-height: 1.8; overflow-wrap: anywhere; }
 .footer__credits a { color: var(--muted); text-underline-offset: 3px; }
 .footer__credits a:hover { color: var(--white); }
+
+.footer__script {
+  margin: calc(-1 * var(--space-3)) 0 var(--space-2);
+  text-align: center;
+  font-family: var(--font-script);
+  font-size: clamp(1.6rem, 1.1rem + 2vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.3;
+  background: var(--grad-script);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #FF8AC9;
+}
+.footer__pillars {
+  margin: 0 0 var(--space-6);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.footer__pillars::before, .footer__pillars::after { content: '✦ ' / ''; color: var(--accent); }
+.footer__pillars::after { content: ' ✦' / ''; }

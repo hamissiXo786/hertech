@@ -12,6 +12,7 @@ export default function render(site) {
   return `<section id="stats" class="stats" aria-label="HerTech in numbers">
   <div class="container">
     <ul class="stats__grid">${items}</ul>
+    <p class="stats__tagline reveal"><span class="stats__script">Fix. Upgrade. Stay connected.</span></p>
   </div>
 </section>`;
 }

@@ -1,7 +1,7 @@
 .reviews {
   padding: var(--space-8) 0;
   background:
-    radial-gradient(50% 50% at 85% 20%, rgba(59, 10, 107, 0.4), transparent 70%),
+    radial-gradient(50% 50% at 85% 20%, rgba(104, 36, 190, 0.42), transparent 70%),
     var(--ink);
 }
 .reviews .h2 { max-width: 20ch; margin-bottom: var(--space-6); }
@@ -24,11 +24,11 @@
   position: absolute;
   top: 0.35rem;
   right: 1.4rem;
-  font-family: var(--font-serif);
+  font-family: var(--font-script);
   font-style: italic;
   font-size: 5rem;
   line-height: 1;
-  color: rgba(139, 92, 246, 0.25);
+  color: rgba(150, 100, 250, 0.25);
 }
 .review__stars { display: inline-flex; gap: 2px; }
 .review__star { display: grid; color: rgba(255, 255, 255, 0.2); }

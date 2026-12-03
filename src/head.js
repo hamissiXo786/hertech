@@ -24,7 +24,7 @@ export function renderHead(site) {
     },
   };
   const fonts =
-    'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400..700&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400..800&display=swap';
+    'https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400..800&display=swap';
 
   return [
     '<meta charset="utf-8">',

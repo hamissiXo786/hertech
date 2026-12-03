@@ -26,8 +26,10 @@
   width: 2.5rem;
   font-family: var(--font-serif);
   font-size: var(--step-1);
-  font-weight: 500;
-  color: var(--purple-700);
+  font-weight: 700;
+  font-size: var(--step-2);
+  line-height: 1;
+  color: #C0127A;
   font-variant-numeric: tabular-nums;
 }
 .care__q { flex: 1; transition: color 0.3s var(--ease); }

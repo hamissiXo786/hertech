@@ -9,6 +9,8 @@ const links = [
   { href: '#visit', label: 'Visit' },
 ];
 
+const wordmark = (n) => (n.endsWith('Tech') ? `${esc(n.slice(0, -4))}<span class="script">Tech</span>` : esc(n));
+
 export default function render(site) {
   const a = site.address;
   const nav = links.map((l) => `<li><a href="${l.href}">${esc(l.label)}</a></li>`).join('');
@@ -26,7 +28,9 @@ export default function render(site) {
       </div>
       <nav class="footer__nav" aria-label="Footer"><ul>${nav}</ul></nav>
     </div>
-    <div class="footer__markbox"><p class="footer__mark">${esc(site.name)}<span class="dot">.</span></p></div>
+    <div class="footer__markbox"><p class="footer__mark">${wordmark(site.name)}<span class="dot">.</span></p></div>
+    <p class="footer__script">Fix. Upgrade. Stay connected.</p>
+    <p class="footer__pillars">Repair · Resell · Empower</p>
     <div class="footer__legal">
       <p>© ${new Date().getFullYear()} ${esc(site.name)}, ${esc(site.tagline)}</p>
       <p class="footer__credits">Photos: ${credits}</p>

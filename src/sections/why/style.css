@@ -1,7 +1,7 @@
 .why {
   padding: var(--space-8) 0;
   background:
-    radial-gradient(55% 60% at 15% 50%, rgba(59, 10, 107, 0.5), transparent 70%),
+    radial-gradient(55% 60% at 15% 50%, rgba(104, 36, 190, 0.5), transparent 70%),
     var(--ink);
 }
 .why__inner {
@@ -24,8 +24,8 @@
   border-radius: 50%;
   text-align: center;
   background: radial-gradient(circle at 30% 25%, var(--purple-700), var(--purple-900) 70%);
-  border: 1px solid rgba(139, 92, 246, 0.55);
-  box-shadow: var(--glow), inset 0 0 0 8px rgba(11, 7, 16, 0.55), inset 0 0 0 9px rgba(139, 92, 246, 0.35);
+  border: 1px solid rgba(150, 100, 250, 0.55);
+  box-shadow: var(--glow), inset 0 0 0 8px rgba(11, 7, 16, 0.55), inset 0 0 0 9px rgba(150, 100, 250, 0.35);
 }
 .why__badge-icon { color: var(--accent); display: grid; }
 .why__badge-num { font-size: clamp(2rem, 1.5rem + 1.6vw, 2.8rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
@@ -46,7 +46,7 @@
 }
 .why__item { display: flex; }
 .why__card { flex: 1; padding: var(--space-6) var(--space-5); transition: transform 0.4s var(--ease), border-color 0.4s; }
-.why__card:hover { transform: translateY(-4px); /* card is inside the .reveal li, so GSAP's inline transform can't override it */ border-color: rgba(139, 92, 246, 0.5); }
+.why__card:hover { transform: translateY(-4px); /* card is inside the .reveal li, so GSAP's inline transform can't override it */ border-color: rgba(150, 100, 250, 0.5); }
 .why__icon {
   display: grid;
   place-items: center;
@@ -55,8 +55,8 @@
   margin-bottom: var(--space-5);
   border-radius: 16px;
   color: var(--purple-400);
-  background: rgba(139, 92, 246, 0.14);
-  border: 1px solid rgba(139, 92, 246, 0.35);
+  background: rgba(150, 100, 250, 0.14);
+  border: 1px solid rgba(150, 100, 250, 0.35);
 }
 .why__card-title { margin-bottom: var(--space-2); font-size: var(--step-1); font-weight: 700; letter-spacing: -0.02em; }
 .why__card p { margin: 0; color: var(--muted); line-height: 1.55; }

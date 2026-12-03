@@ -1,6 +1,6 @@
 .book {
   background:
-    radial-gradient(50% 40% at 85% 20%, rgba(59, 10, 107, 0.5), transparent 70%),
+    radial-gradient(50% 40% at 85% 20%, rgba(104, 36, 190, 0.5), transparent 70%),
     var(--ink);
 }
 .book [hidden] { display: none !important; }
@@ -72,11 +72,11 @@ html:not(.js) .book__grid { display: none; }
   transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 textarea.field__ctl { resize: vertical; min-height: 96px; }
-.field__ctl:hover { border-color: rgba(139, 92, 246, 0.6); }
+.field__ctl:hover { border-color: rgba(150, 100, 250, 0.6); }
 .field__ctl:focus-visible {
   outline: 2px solid transparent;
   border-color: var(--purple-400);
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.55);
+  box-shadow: 0 0 0 3px rgba(150, 100, 250, 0.55);
 }
 .field__ctl[aria-invalid='true'] { border-color: #FF6B9E; }
 .field__hint { margin: 0; font-size: var(--step--1); color: var(--muted); }
@@ -95,7 +95,7 @@ textarea.field__ctl { resize: vertical; min-height: 96px; }
   gap: var(--space-3);
   min-height: 220px;
   padding: var(--space-6);
-  border: 1.5px dashed rgba(139, 92, 246, 0.4);
+  border: 1.5px dashed rgba(150, 100, 250, 0.4);
   border-radius: var(--radius-lg);
   color: var(--muted);
   text-align: center;
@@ -113,7 +113,7 @@ textarea.field__ctl { resize: vertical; min-height: 96px; }
   color: var(--paper-text);
   background: var(--paper);
   border-radius: var(--radius);
-  box-shadow: 0 30px 80px -30px rgba(139, 92, 246, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  box-shadow: 0 30px 80px -30px rgba(150, 100, 250, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.08);
   animation: ticket-in 0.5s var(--ease) both;
 }
 @keyframes ticket-in { from { opacity: 0; transform: translateY(14px); } }

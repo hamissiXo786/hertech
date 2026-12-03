@@ -19,7 +19,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(160deg, rgba(139, 92, 246, 0.55), rgba(42, 10, 74, 0.55));
+  background: linear-gradient(160deg, rgba(150, 100, 250, 0.55), rgba(42, 10, 74, 0.55));
   mix-blend-mode: multiply;
 }
 .damage__fig figcaption { display: flex; flex-direction: column; gap: 0.2rem; }
