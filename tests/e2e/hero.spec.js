@@ -39,25 +39,25 @@ test.describe('hero content', () => {
     await expect(hero.locator('.chip', { hasText: '90-day' }).first()).toBeAttached();
   });
 
-  test('illustration is one labelled image with the animatable groups', async ({ page }) => {
+  test('hero shows the technician photo with its animated overlay', async ({ page }) => {
     await page.goto('/');
-    const svg = page.locator('#top svg[role=img]');
-    await expect(svg).toHaveCount(1);
-    await expect(svg.locator('title')).toHaveText(/\S/);
-    for (const id of ['ht-head', 'ht-arm-right', 'ht-arm-left', 'ht-phone', 'ht-phone-screen', 'ht-pill', 'ht-sparkles', 'ht-decor', 'ht-eyelids']) {
-      await expect(svg.locator(`#${id}`), id).toHaveCount(1);
+    const img = page.locator('#top picture img');
+    await expect(img).toHaveCount(1);
+    await expect(img).toHaveAttribute('alt', 'A HerTech technician repairing a phone');
+    await expect.poll(() => img.evaluate((el) => el.complete && el.naturalWidth > 0)).toBe(true);
+    for (const id of ['ht-pill', 'ht-sparkles', 'ht-decor']) {
+      await expect(page.locator(`#${id}`), id).toHaveCount(1);
     }
-    await expect(page.locator('.phone, .phone__layer, .phone__label')).toHaveCount(0);
+    await expect(page.locator('#top svg.hero__fx[aria-hidden="true"]')).toHaveCount(1);
   });
 
-  test('the arm works under normal motion and nothing is pinned', async ({ page }) => {
+  test('the pill animates under normal motion and nothing is pinned', async ({ page }) => {
     await page.goto('/');
     await page.waitForLoadState('load');
-    await page.waitForTimeout(1500);
-    const arm = page.locator('#ht-arm-right');
+    const pill = page.locator('#ht-pill');
     const seen = new Set();
-    for (let i = 0; i < 6; i++) {
-      seen.add(await arm.evaluate((el) => getComputedStyle(el).transform + '|' + (el.getAttribute('transform') || '')));
+    for (let i = 0; i < 10; i++) {
+      seen.add(await pill.evaluate((el) => getComputedStyle(el).opacity + '|' + getComputedStyle(el).transform));
       await page.waitForTimeout(250);
     }
     expect(seen.size).toBeGreaterThan(1);
@@ -106,15 +106,14 @@ test.describe('hero content', () => {
 
 test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' });
-  test('shows a static finished frame: pill visible, arm still, no pin', async ({ page }) => {
+  test('shows a static finished frame: pill visible and still, no pin', async ({ page }) => {
     await page.goto('/');
     await page.waitForLoadState('load');
     await expect(page.locator('#ht-pill')).toBeVisible();
-    const opacity = await page.locator('#ht-pill').evaluate((el) => getComputedStyle(el).opacity);
-    expect(opacity).toBe('1');
-    const arm = page.locator('#ht-arm-right');
-    const read = () => arm.evaluate((el) => getComputedStyle(el).transform + '|' + (el.getAttribute('transform') || ''));
+    const pill = page.locator('#ht-pill');
+    const read = () => pill.evaluate((el) => getComputedStyle(el).opacity + '|' + getComputedStyle(el).transform);
     const before = await read();
+    expect(before.split('|')[0]).toBe('1');
     await page.waitForTimeout(1500);
     expect(await read()).toBe(before);
     await expect(page.locator('.pin-spacer')).toHaveCount(0);

@@ -35,3 +35,13 @@ for (const key of Object.keys(site.images)) {
   }
   console.log(`wrote ${key}`);
 }
+
+// Client-supplied hero cut-out (transparent PNG): webp 640/1000 plus an alpha-preserving png fallback.
+const hero = resolve(src, 'technician-hero.png');
+if (existsSync(hero)) {
+  for (const w of [640, 1000]) {
+    await sharp(hero).resize({ width: w, ...resize }).webp({ quality: 80, alphaQuality: 80 }).toFile(resolve(out, `technician-hero-${w}.webp`));
+  }
+  await sharp(hero).resize({ width: 1000, ...resize }).png({ compressionLevel: 9, palette: true, quality: 80, effort: 10 }).toFile(resolve(out, 'technician-hero-1000.png'));
+  console.log('wrote technician-hero');
+}

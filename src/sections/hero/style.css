@@ -42,7 +42,7 @@
 .hero__proof { display: flex; }
 .hero__proof .chip svg { color: var(--accent); }
 
-/* ---------- Illustration stage ---------- */
+/* ---------- Photo stage ---------- */
 .hero__stage {
   position: relative;
   display: grid;
@@ -51,13 +51,48 @@
   min-height: 0;
 }
 .hero__art {
-  display: block;
-  width: min(100%, 600px, calc(100svh - 150px));
-  height: auto;
-  aspect-ratio: 1;
-  overflow: visible;
+  width: min(100%, 560px, calc((100svh - 150px) * 1230 / 1278));
 }
-.hero__art text { font-kerning: normal; }
+.hero__scene {
+  position: relative;
+  aspect-ratio: 1230 / 1278;
+  width: 100%;
+}
+.hero__glow {
+  position: absolute;
+  inset: -25% -30% -15%;
+  background:
+    radial-gradient(34% 32% at 56% 50%, rgba(255, 61, 165, 0.34), transparent 100%),
+    radial-gradient(46% 44% at 52% 52%, rgba(139, 92, 246, 0.5), transparent 100%);
+  pointer-events: none;
+}
+.hero__photo, .hero__photo img { display: block; width: 100%; height: 100%; }
+.hero__photo { position: absolute; inset: 0; will-change: transform; }
+.hero__photo img {
+  object-fit: contain;
+  /* fade the hard crop edges (bottom, right) into the glow */
+  -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent 99%), linear-gradient(to right, transparent 0.5%, #000 3.5%, #000 90%, transparent 99.5%), linear-gradient(to bottom, transparent 0.3%, #000 2%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, #000 86%, transparent 99%), linear-gradient(to right, transparent 0.5%, #000 3.5%, #000 90%, transparent 99.5%), linear-gradient(to bottom, transparent 0.3%, #000 2%);
+  mask-composite: intersect;
+  filter: drop-shadow(0 18px 28px rgba(8, 2, 20, 0.55)) drop-shadow(0 0 22px rgba(167, 112, 255, 0.35));
+}
+.hero__fx { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.hero__pill {
+  position: absolute;
+  left: 3%;
+  top: 66%;
+  padding: 0.5em 1em;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  background: linear-gradient(90deg, #ff3da5, #8b5cf6);
+  color: #fff;
+  font-weight: 800;
+  font-size: clamp(0.8rem, 1.6vw, 1.05rem);
+  white-space: nowrap;
+  box-shadow: 0 8px 22px rgba(139, 92, 246, 0.45);
+  transform-origin: 20% 100%;
+}
 
 /* ---------- Tablet / mobile ---------- */
 @media (max-width: 767px) {
@@ -76,6 +111,7 @@
   .hero__ctas .btn { min-height: 46px; padding: 0.7rem 1.15rem; font-size: 0.95rem; }
   .hero__stage { align-self: auto; }
   .hero__art { width: min(92vw, 420px); }
+  .hero__pill { top: 62%; }
 }
 /* Short phones (e.g. 360x640): compact the copy so the warranty chip stays visible. */
 @media (max-width: 767px) and (max-height: 760px) {
