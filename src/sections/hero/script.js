@@ -1,10 +1,12 @@
 import { gsap, ScrollTrigger } from '../../lib/motion.js';
 
-const SHOULDER = '240 360';
-const NECK = '332 272';
-const EYES = '297.5 197.6';
-const TIP = '298 536';
-const PILL = '150 383';
+// Pivots in SVG user space (viewBox 0 0 600 600).
+const ELBOW = '192 402';
+const NECK = '392 286';
+const EYES = '293.5 267.7';
+const PINCH = '177 491';
+const TIP = '194 530';
+const PILL = '132 398';
 
 export function init() {
   const hero = document.querySelector('#top');
@@ -53,18 +55,19 @@ export function init() {
       .set(glow, { opacity: 0 }, 0)
       .set(pill, { opacity: 0, scale: 0.4 }, 0);
 
-    // Work beats: small scrubs of the right arm, a twist of the driver, a nod, sparkles at the tip.
+    // Work beats, seen from above: the forearm nudges about the elbow, the wrist twists the
+    // tool about the pinch, the bowed head follows with a tiny nod, sparkles at the tip.
     const beats = [
-      { t: 0.3, a: -6, d: 5 },
-      { t: 1.3, a: 5, d: -5 },
-      { t: 2.3, a: -7, d: 6 },
-      { t: 3.5, a: 6, d: -5 },
-      { t: 4.6, a: -5, d: 5 },
+      { t: 0.3, a: -2.4, d: 5 },
+      { t: 1.3, a: 2, d: -4 },
+      { t: 2.3, a: -2.8, d: 6 },
+      { t: 3.5, a: 2.2, d: -5 },
+      { t: 4.6, a: -2, d: 4 },
     ];
     beats.forEach(({ t, a, d }, i) => {
-      tl.to(arm, { rotation: a, svgOrigin: SHOULDER, duration: 0.5 }, t)
-        .to(driver, { rotation: d, svgOrigin: TIP, duration: 0.5 }, t)
-        .to(head, { rotation: i % 2 ? 1.6 : -1.8, svgOrigin: NECK, duration: 0.6 }, t)
+      tl.to(arm, { rotation: a, svgOrigin: ELBOW, duration: 0.5 }, t)
+        .to(driver, { rotation: d, svgOrigin: PINCH, duration: 0.45 }, t + 0.05)
+        .to(head, { rotation: i % 2 ? 1.1 : -1.3, svgOrigin: NECK, duration: 0.6 }, t)
         .fromTo(
           sparks,
           { opacity: 0, scale: 0.2, svgOrigin: TIP },
@@ -84,8 +87,8 @@ export function init() {
     });
 
     // Finish: arm settles, screen glows on, pill pops up, holds, fades.
-    tl.to(arm, { rotation: 0, svgOrigin: SHOULDER, duration: 0.7 }, 5.4)
-      .to(driver, { rotation: 0, svgOrigin: TIP, duration: 0.7 }, 5.4)
+    tl.to(arm, { rotation: 0, svgOrigin: ELBOW, duration: 0.7 }, 5.4)
+      .to(driver, { rotation: 0, svgOrigin: PINCH, duration: 0.7 }, 5.4)
       .to(head, { rotation: 0, svgOrigin: NECK, duration: 0.7 }, 5.4)
       .to(screen, { opacity: 1, duration: 0.5, ease: 'power1.out' }, 6.0)
       .to(glow, { opacity: 1, duration: 0.6, ease: 'power1.out' }, 6.0)
