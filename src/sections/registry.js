@@ -8,7 +8,6 @@ import render_damage from './damage/template.js';
 import render_why from './why/template.js';
 import render_reviews from './reviews/template.js';
 import render_accessories from './accessories/template.js';
-import render_care from './care/template.js';
 import render_book from './book/template.js';
 import render_visit from './visit/template.js';
 import render_footer from './footer/template.js';
@@ -25,7 +24,6 @@ export const sections = [
   { name: 'why', render: render_why },
   { name: 'reviews', render: render_reviews },
   { name: 'accessories', render: render_accessories },
-  { name: 'care', render: render_care },
   { name: 'book', render: render_book },
   { name: 'visit', render: render_visit },
   { name: 'footer', render: render_footer },

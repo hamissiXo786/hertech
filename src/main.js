@@ -10,7 +10,6 @@ import './sections/damage/style.css';
 import './sections/why/style.css';
 import './sections/reviews/style.css';
 import './sections/accessories/style.css';
-import './sections/care/style.css';
 import './sections/book/style.css';
 import './sections/visit/style.css';
 import './sections/footer/style.css';
@@ -25,7 +24,6 @@ import { init as init_damage } from './sections/damage/script.js';
 import { init as init_why } from './sections/why/script.js';
 import { init as init_reviews } from './sections/reviews/script.js';
 import { init as init_accessories } from './sections/accessories/script.js';
-import { init as init_care } from './sections/care/script.js';
 import { init as init_book } from './sections/book/script.js';
 import { init as init_visit } from './sections/visit/script.js';
 import { init as init_footer } from './sections/footer/script.js';
@@ -43,7 +41,6 @@ const inits = [
   init_why,
   init_reviews,
   init_accessories,
-  init_care,
   init_book,
   init_visit,
   init_footer,

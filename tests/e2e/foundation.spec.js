@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const ids = ['top', 'stats', 'brands', 'process', 'services', 'results', 'why', 'reviews', 'accessories', 'care', 'book', 'visit'];
+const ids = ['top', 'stats', 'brands', 'process', 'services', 'results', 'why', 'reviews', 'accessories', 'book', 'visit'];
 
 const isLocal = (url) => /^https?:\/\/(localhost|127\.0\.0\.1)/.test(url);
 

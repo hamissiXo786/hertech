@@ -5,7 +5,6 @@ const links = [
   { href: '#services', label: 'Repairs' },
   { href: '#results', label: 'Results' },
   { href: '#accessories', label: 'Accessories' },
-  { href: '#care', label: 'Phone care' },
   { href: '#book', label: 'Book' },
   { href: '#visit', label: 'Visit' },
 ];

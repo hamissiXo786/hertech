@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const navTargets = ['#services', '#results', '#accessories', '#care', '#book', '#visit'];
+const navTargets = ['#services', '#results', '#accessories', '#book', '#visit'];
 
 test.describe('nav', () => {
   test('has section links, phone link and a Book a repair CTA', async ({ page }) => {

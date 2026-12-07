@@ -16,7 +16,7 @@ describe('assemble plugin', () => {
   it('registers sections in page order', () => {
     expect(sections.map((s) => s.name)).toEqual([
       'nav', 'hero', 'stats', 'brands', 'bench', 'services', 'damage', 'why',
-      'reviews', 'accessories', 'care', 'book', 'visit', 'footer', 'mobilebar',
+      'reviews', 'accessories', 'book', 'visit', 'footer', 'mobilebar',
     ]);
   });
 });

@@ -95,19 +95,6 @@ export const site = {
     { icon: 'package-search', label: "Ask what's in stock" },
   ],
 
-  careTips: [
-    { title: 'Fit a screen protector on day one', body: 'A tempered glass protector costs a fraction of a screen repair and takes the hit for you.' },
-    { title: 'Choose a case with raised edges', body: 'A lip around the screen and camera keeps glass off the floor when it lands face down.' },
-    { title: 'Keep your charge between 20% and 80%', body: 'Batteries age fastest at the extremes. Top up often rather than running flat.' },
-    { title: 'Use the right charger', body: 'Stick to the charger that came with the phone or a reputable brand. Cheap ones can damage the battery and port.' },
-    { title: 'Keep it out of the heat', body: 'Do not leave it on a car dashboard or in direct sun. Heat is a battery killer.' },
-    { title: 'If it gets wet, switch it off', body: 'Power down, do not charge it, and bring it in. Rice does not help and can push moisture deeper.' },
-    { title: 'Clean the charging port gently', body: 'Lint builds up and stops cables seating. Use a wooden toothpick, never metal, with the phone off.' },
-    { title: 'Keep the software updated', body: 'Updates fix security holes and bugs, and often improve battery life.' },
-    { title: 'Back up your photos and chats', body: 'Turn on cloud backup so a dead phone never means lost memories.' },
-    { title: 'Know the warning signs', body: 'A swollen battery, a screen lifting at the edge, or sudden overheating means stop using it and bring it in right away.' },
-  ],
-
   bench: [
     { stage: 'Drop-off', at: '0h', img: 'bench-dropoff', label: 'You tell us what happened and we log your phone in.' },
     { stage: 'Diagnose', at: '0h30', img: null, label: 'We test it properly and give you an honest quote before any work.' },
