@@ -5,13 +5,7 @@ Run `npm run check:launch` before going live. It lists everything below that is 
 Every must-replace value lives in `src/config.js` on a line ending `// PLACEHOLDER`. When you replace a value, delete that comment. Removing the comment alone is not enough: the checker also tests the values themselves (`R___` prices, all-zero phone numbers, placeholder address text, `example.com`, credited stock images), so it keeps failing until the real value is in.
 
 ## Business details
-| Key | What to put |
-|---|---|
-| `phoneDisplay` | Phone number as customers read it, e.g. `012 345 6789` |
-| `phoneTel` | Same number in international form for tap-to-call, e.g. `+27123456789` |
-| `whatsapp` | WhatsApp number, digits only with country code, e.g. `27123456789` (booking tickets are sent here) |
-| `address` | Street, suburb, city, postcode of the shop |
-| `mapQuery` | Full address string used for the Google Map and "Get directions" |
+Done: phone `070 333 1488` (also used for WhatsApp bookings) and address Isleworth Avenue, Woodlands, Durban 4004 are set in `src/config.js`. If the WhatsApp number differs from the phone number, change `whatsapp`.
 
 ## Hours
 `hours` (3 lines): replace the days and times with the real opening hours.

@@ -6,12 +6,12 @@ export const site = {
   parent: 'iDigital Domain',
   tagline: 'a division of iDigital Domain',
 
-  phoneDisplay: '000 000 0000', // PLACEHOLDER
-  phoneTel: '+27000000000', // PLACEHOLDER
-  whatsapp: '27000000000', // PLACEHOLDER
+  phoneDisplay: '070 333 1488',
+  phoneTel: '+27703331488',
+  whatsapp: '27703331488',
 
-  address: { street: '123 Placeholder Street', suburb: 'Your Suburb', city: 'City', postcode: '0000', country: 'ZA' }, // PLACEHOLDER
-  mapQuery: '123 Placeholder Street, Your Suburb, City, 0000, South Africa', // PLACEHOLDER
+  address: { street: 'Isleworth Avenue', suburb: 'Woodlands', city: 'Durban', postcode: '4004', country: 'ZA' },
+  mapQuery: 'Isleworth Avenue, Woodlands, Durban 4004, South Africa',
 
   hours: [
     { days: 'Monday to Friday', time: '08:00 to 17:30' }, // PLACEHOLDER

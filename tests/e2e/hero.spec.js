@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { site } from '../../src/config.js';
 
 const navTargets = ['#services', '#results', '#accessories', '#book', '#visit'];
 
@@ -9,7 +10,7 @@ test.describe('nav', () => {
     for (const href of navTargets) {
       await expect(nav.locator(`a[href="${href}"]`).first(), href).toHaveCount(1);
     }
-    await expect(nav.locator('a[href="tel:+27000000000"]').first()).toBeAttached();
+    await expect(nav.locator(`a[href="tel:${site.phoneTel}"]`).first()).toBeAttached();
     await expect(nav.locator('a[href="#book"]', { hasText: /Book a repair/i }).first()).toBeAttached();
   });
 
@@ -35,7 +36,7 @@ test.describe('hero content', () => {
     const hero = page.locator('#top');
     await expect(hero.locator('h1')).toHaveText(/Fixed by\s*her\./i);
     await expect(hero.locator('a[href="#book"]').first()).toBeAttached();
-    await expect(hero.locator('a[href^="https://wa.me/27000000000"]').first()).toBeAttached();
+    await expect(hero.locator(`a[href^="https://wa.me/${site.whatsapp}"]`).first()).toBeAttached();
     await expect(hero.locator('.chip', { hasText: '90-day' }).first()).toBeAttached();
   });
 

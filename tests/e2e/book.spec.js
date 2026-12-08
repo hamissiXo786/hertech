@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { site } from '../../src/config.js';
 
 async function fill(page, over = {}) {
   const d = new Date();
@@ -59,11 +60,11 @@ test.describe('booking ticket', () => {
     await expect(t).toContainText('Morning');
     await expect(t).toContainText('Pending confirmation');
     const wa = await page.getAttribute('#book [data-action=whatsapp]', 'href');
-    expect(wa.startsWith('https://wa.me/27000000000?text=')).toBe(true);
+    expect(wa.startsWith(`https://wa.me/${site.whatsapp}?text=`)).toBe(true);
     const text = new URL(wa).searchParams.get('text');
     expect(text).toContain('Screen cracked & dead #1?');
     expect(text).toMatch(/^HerTech booking HT-\d{6}/);
-    await expect(page.locator('#book [data-action=call]')).toHaveAttribute('href', 'tel:+27000000000');
+    await expect(page.locator('#book [data-action=call]')).toHaveAttribute('href', `tel:${site.phoneTel}`);
   });
 
   test('HTML in the form is shown literally', async ({ page }) => {
