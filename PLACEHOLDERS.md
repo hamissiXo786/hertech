@@ -43,3 +43,11 @@ Today these are credited stock photos. Replace each with her own photo: drop the
 
 ## og:image absolute URL
 `src/head.js` emits `<meta property="og:image" content="/img/og-1280.jpg">`, which is a relative path. Social networks need an absolute URL. At launch, change it to the full address (the launch check fails while it is relative), e.g. `https://www.yourdomain.co.za/img/og-1280.jpg` (and add `og:url` / canonical for the final domain if wanted).
+
+## Booking emails
+Bookings are emailed to the business by `public/api/book.php`, which only runs on cPanel (PHP). On GitHub Pages the endpoint does not exist, so the customer is told to tap the WhatsApp button instead.
+- Set `to` in `public/api/config.php` to the real bookings inbox. It ships as `bookings@example.com` and the launch check fails until it is changed.
+- Make sure the domain has that mailbox or a forwarder in cPanel (Email Accounts / Forwarders).
+- Mail is sent from `bookings@yourdomain` (`from_local` in the same file). That address should exist in cPanel, or at least be allowed to send, or some hosts will drop the mail.
+- Bookings are also logged to `hertech-bookings/bookings.csv`, in the folder above `public_html` (not web-accessible). If that folder cannot be created, it falls back to `public_html/api/data/`, which is locked by its `.htaccess`.
+- If you add or rename a repair issue or time slot in `src/config.js`, update `allowed_issues` / `allowed_times` in `public/api/config.php` too. A unit test fails if they differ.

@@ -3,7 +3,7 @@ import { icon } from '../../lib/icons.js';
 
 const steps = [
   ['Fill in the form', 'Tell us the phone, the fault and when suits you.'],
-  ['Send your ticket', 'Tap send and your ticket lands on our WhatsApp.'],
+  ['Make your ticket', 'We get your booking by email. You can also send it on WhatsApp.'],
   ['Drop it off', 'Bring the phone in. We confirm a time first.'],
   ['Collect it', 'We message you when it is fixed and ready.'],
 ];
@@ -29,7 +29,7 @@ export default function render(site) {
     <header class="book__head">
       <p class="eyebrow reveal">Book a repair</p>
       <h2 class="h2 book__title reveal">Get your <em class="accent">booking ticket.</em></h2>
-      <p class="lead reveal">No account, no waiting on hold. Fill in the form, send the ticket on WhatsApp, and we take it from there.</p>
+      <p class="lead reveal">No account, no waiting on hold. Fill in the form, make your ticket, and we take it from there.</p>
       <ol class="book__steps">${stepItems}</ol>
     </header>
 
@@ -54,8 +54,9 @@ export default function render(site) {
           ${field('time', 'Preferred time', `<select class="field__ctl" id="book-time" name="time" required ${desc('time')}>${times}</select>`)}
         </div>
         ${field('notes', 'Notes', `<textarea class="field__ctl" id="book-notes" name="notes" rows="3" maxlength="500" ${desc('notes')}></textarea>`, { optional: true })}
+        <div class="book__trap" aria-hidden="true"><label for="book-company">Company</label><input id="book-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
         <button class="btn btn--primary book__submit" type="submit">${icon('ticket', { size: 20 })} Make my ticket</button>
-        <p class="book__fine">Nothing is sent until you tap the WhatsApp button on your ticket.</p>
+        <p class="book__fine">Your booking is sent to HerTech when you make your ticket. You can also send it on WhatsApp.</p>
       </form>
 
       <div class="book__out" aria-live="polite">
@@ -79,6 +80,7 @@ export default function render(site) {
             <p class="ticket__note">Show this at the counter. We will confirm your slot on WhatsApp.</p>
           </div>
         </article>
+        <p class="book__status" id="book-status" data-state="" aria-live="polite"></p>
         <div class="book__actions" id="book-actions" hidden>
           <a class="btn btn--primary" data-action="whatsapp" href="#" target="_blank" rel="noopener noreferrer">${icon('message-circle', { size: 20 })} Send on WhatsApp</a>
           <a class="btn btn--ghost" data-action="call" href="tel:${esc(site.phoneTel)}">${icon('phone', { size: 20 })} Call to confirm</a>

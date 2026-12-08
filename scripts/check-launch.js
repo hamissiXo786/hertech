@@ -10,7 +10,8 @@ const MARKER = /\/\/\s*placeholder\b/i;
 //   configText   raw text of src/config.js
 //   site         the parsed `site` object
 //   imageExists  (filename) => boolean, for files in public/img
-export function findLaunchBlockers({ configText, site, imageExists, headText = '' }) {
+//   apiConfigText  raw text of public/api/config.php ('' skips the check)
+export function findLaunchBlockers({ configText, site, imageExists, headText = '', apiConfigText = '' }) {
   const out = [];
   if (typeof configText !== 'string' || !configText.trim() || !site || typeof site !== 'object') {
     return ['config: src/config.js could not be read or parsed'];
@@ -59,6 +60,10 @@ export function findLaunchBlockers({ configText, site, imageExists, headText = '
   const og = (String(headText).match(/property="og:image"\s+content="([^"]*)"/) || [])[1];
   if (og !== undefined && !/^https:\/\//i.test(og)) out.push(`og:image is "${og}" in src/head.js; it must be an absolute https:// URL`);
 
+  // 6. booking emails: the inbox in public/api/config.php must not still be the example address
+  const to = (String(apiConfigText).match(/['"]to['"]\s*=>\s*['"]([^'"]*)['"]/) || [])[1];
+  if (to !== undefined && /example\.com/i.test(to)) out.push(`public/api/config.php: "to" is still "${to}"; set the real bookings inbox`);
+
   return out;
 }
 
@@ -69,7 +74,7 @@ async function main() {
   try {
     const configText = readFileSync(configPath, 'utf8');
     const { site } = await import(pathToFileURL(configPath).href);
-    blockers = findLaunchBlockers({ configText, site, imageExists: (f) => existsSync(resolve(root, 'public/img', f)), headText: readFileSync(resolve(root, 'src/head.js'), 'utf8') });
+    blockers = findLaunchBlockers({ configText, site, imageExists: (f) => existsSync(resolve(root, 'public/img', f)), headText: readFileSync(resolve(root, 'src/head.js'), 'utf8'), apiConfigText: readFileSync(resolve(root, 'public/api/config.php'), 'utf8') });
   } catch (e) {
     blockers = [`config: src/config.js could not be read or parsed (${e.message})`];
   }

@@ -1,3 +1,4 @@
 [build]
-  command = "npm run build"
+  # Netlify cannot run PHP; do not publish the PHP source or its config.
+  command = "npm run build && rm -rf dist/api"
   publish = "dist"

@@ -62,6 +62,19 @@ describe('findLaunchBlockers', () => {
   });
 });
 
+describe('booking inbox', () => {
+  const php = (to) => `<?php\nreturn [\n    'to' => '${to}',\n    'from_local' => 'bookings',\n];\n`;
+  it('flags an example.com inbox in public/api/config.php', () => {
+    const r = run({ args: { apiConfigText: php('bookings@example.com') } });
+    expect(r).toHaveLength(1);
+    expect(r[0]).toContain('public/api/config.php');
+  });
+  it('passes a real inbox, and skips when the file text is absent', () => {
+    expect(run({ args: { apiConfigText: php('bookings@hertech.co.za') } })).toEqual([]);
+    expect(run()).toEqual([]);
+  });
+});
+
 describe('check-launch CLI', () => {
   it('exits 0 or 1, with output matching the exit code', () => {
     const r = spawnSync(process.execPath, [resolve(process.cwd(), 'scripts/check-launch.js')], { encoding: 'utf8' });

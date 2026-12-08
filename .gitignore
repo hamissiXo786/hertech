@@ -2,3 +2,8 @@ node_modules
 dist
 test-results
 playwright-report
+
+# local booking logs from the PHP endpoint fallback folder
+public/api/data/*
+!public/api/data/.htaccess
+!public/api/data/index.html

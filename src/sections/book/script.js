@@ -10,6 +10,11 @@ export function init() {
   const ticketEl = root.querySelector('#book-ticket');
   const actions = root.querySelector('#book-actions');
   const empty = root.querySelector('#book-empty');
+  const status = root.querySelector('#book-status');
+  const submitBtn = form.querySelector('button[type=submit]');
+  let sending = false;
+  let current = null;
+  let inflight = null;
   const ctl = (f) => form.elements[f];
 
   const setMin = () => { ctl('date').min = localISODate(new Date()); };
@@ -40,6 +45,38 @@ export function init() {
   };
   const put = (key, text) => { ticketEl.querySelector(`[data-ticket="${key}"]`).textContent = text; };
 
+  const setStatus = (state, text) => {
+    status.dataset.state = state;
+    status.textContent = text;
+    actions.toggleAttribute('data-highlight', state === 'fail');
+  };
+
+  // Best effort: email the booking to HerTech. The ticket and WhatsApp button never depend on it.
+  async function sendBooking(t) {
+    const ctrl = new AbortController();
+    inflight = ctrl;
+    const timer = setTimeout(() => ctrl.abort(), 8000);
+    sending = true;
+    submitBtn.disabled = true;
+    setStatus('sending', 'Sending your booking to HerTech…');
+    let ok = false;
+    try {
+      const res = await fetch(`${import.meta.env.BASE_URL}api/book.php`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...t, company: ctl('company').value }),
+        signal: ctrl.signal,
+      });
+      const j = res.ok ? await res.json() : null;
+      ok = !!(j && j.ok === true);
+    } catch { ok = false; }
+    clearTimeout(timer);
+    sending = false;
+    submitBtn.disabled = false;
+    if (current !== t) return; // person already started a new booking
+    if (ok) setStatus('ok', 'Sent to HerTech ✓ We\'ll confirm on WhatsApp or by phone.');
+    else setStatus('fail', 'Tap Send on WhatsApp so we get your booking.');
+  }
   function render(t) {
     put('name', t.name);
     put('phone', t.phone);
@@ -59,17 +96,19 @@ export function init() {
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (sending) return;
     const raw = read();
     const errs = validateBooking(raw, new Date());
     if (Object.keys(errs).length) {
       showErrors(errs);
       ticketEl.hidden = true;
       actions.hidden = true;
+      setStatus('', '');
       empty.hidden = false;
       return;
     }
     clearErrors();
-    render({
+    const ticket = {
       id: makeTicketId(),
       name: raw.name.trim(),
       phone: raw.phone.trim(),
@@ -78,7 +117,10 @@ export function init() {
       date: raw.date,
       time: raw.time,
       notes: raw.notes.trim(),
-    });
+    };
+    current = ticket;
+    render(ticket);
+    sendBooking(ticket);
   });
 
   // Clear a field's error as soon as the person edits it.
@@ -92,6 +134,9 @@ export function init() {
   root.querySelector('[data-action="print"]').addEventListener('click', () => window.print());
   root.querySelector('[data-action="new"]').addEventListener('click', () => {
     form.reset();
+    current = null;
+    if (inflight) inflight.abort();
+    setStatus('', '');
     clearErrors();
     ticketEl.querySelectorAll('[data-ticket]').forEach((n) => { n.textContent = ''; });
     root.querySelector('#book-ticket-no').textContent = '';

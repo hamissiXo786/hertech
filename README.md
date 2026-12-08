@@ -39,3 +39,14 @@ Lists every `// PLACEHOLDER` marker in `src/config.js`, leftover placeholder val
 `netlify.toml` already sets the build command (`npm run build`) and publish directory (`dist`).
 - Drag and drop: run `npm run build`, then drag the `dist/` folder onto Netlify's deploy page.
 - Or connect the repository in Netlify. It will build and publish on every push.
+
+## Deploying to cPanel
+```
+BASE_PATH=/ npm run build
+```
+Upload the contents of `dist/` (not the folder itself) into `public_html`. This includes `api/book.php`, which emails each booking to the business.
+- Set the inbox: edit `to` in `api/config.php` (source: `public/api/config.php`) before building.
+- Create that mailbox or a forwarder in cPanel, and create `bookings@yourdomain` (or allow it) so mail from the site is delivered.
+- Bookings are logged to `hertech-bookings/bookings.csv` above `public_html`.
+- GitHub Pages and Netlify cannot run PHP: their builds drop `dist/api`, and the form falls back to the WhatsApp button.
+- `npm test` runs the PHP endpoint against a real `php -S` server (PHP must be installed); mail is captured to a temp file by a fake `sendmail_path`.

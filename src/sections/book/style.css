@@ -84,6 +84,7 @@ textarea.field__ctl { resize: vertical; min-height: 96px; }
 .field__err:empty { display: none; }
 .field__err:not(:empty)::before { content: '\26A0\00a0'; }
 .book__submit { justify-self: start; margin-top: var(--space-2); }
+.book__trap { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
 .book__fine { margin: 0; font-size: var(--step--1); color: var(--muted); }
 
 /* Output column */
@@ -102,6 +103,12 @@ textarea.field__ctl { resize: vertical; min-height: 96px; }
 }
 .book__empty p { margin: 0; }
 .book__empty-ic { color: var(--purple-400); }
+.book__status { margin: 0; font-size: var(--step--1); font-weight: 600; color: var(--muted); }
+.book__status:empty { display: none; }
+.book__status[data-state='ok'] { color: #9BE8B8; }
+.book__status[data-state='fail'] { color: #FFC4DC; }
+/* Sending failed: make WhatsApp the obvious next step. */
+.book__actions[data-highlight] [data-action='whatsapp'] { box-shadow: 0 0 0 3px var(--ink), 0 0 0 6px var(--accent); }
 .book__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 
 /* Ticket: a printed card with a perforated stub */
@@ -179,7 +186,7 @@ textarea.field__ctl { resize: vertical; min-height: 96px; }
 @media print {
   main > :not(#book),
   .nav, .footer, .mobilebar, .skip-link,
-  #book .book__head, #book .book__nojs, #book .book__form, #book .book__empty, #book .book__actions { display: none !important; }
+  #book .book__head, #book .book__nojs, #book .book__form, #book .book__empty, #book .book__actions, #book .book__status { display: none !important; }
   html, body, #book { background: #fff !important; color: #000; }
   #book { padding: 0 !important; }
   #book .book__grid { display: block; }
